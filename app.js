@@ -106,7 +106,7 @@ function addToCart(id) {
   const existing = cart.find((item) => item.key === key);
   if (existing) existing.qty = Math.min(50, existing.qty + 1);
   else cart.push({
-    key, id, sizeKey: selectedKey, sizeLabel: selectedSize?.label || '',
+    key, id, sourceId: Number(product.sourceId ?? String(id).replace(/^gr-/, '')), sizeKey: selectedKey, sizeLabel: selectedSize?.label || '',
     price: Number(selectedSize?.price ?? product.price), qty: 1,
     nameAr: product.nameAr, nameEn: product.nameEn, imageUrl: product.imageUrl || ''
   });
@@ -243,8 +243,12 @@ $('#orderForm').onsubmit = async (event) => {
     delivery_address: form.get('address'),
     payment_method: form.get('payment') || 'cash',
     notes,
-    items: cart.map((item) => ({ product_slug: `grinders-${item.id.replace('gr-', '')}`, variant_key: item.sizeKey, quantity: item.qty })),
+    items: cart.map((item) => { const product = products.find((p) => p.id === item.id); const sourceId = Number(product?.sourceId ?? String(item.id).replace(/^gr-/, '')); return { product_slug: `grinders-${sourceId}`, variant_key: ['s','m','l'].includes(String(item.sizeKey || '').toLowerCase()) ? String(item.sizeKey).toLowerCase() : '', quantity: item.qty }; }),
   };
+  if (!payload.items.length || payload.items.some((item) => !/^grinders-\\d+$/.test(item.product_slug) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 50)) {
+    toast(tr('تعذر التحقق من عناصر السلة. احذف المنتج وأضفه من جديد.', 'Cart item validation failed. Remove the item and add it again.'));
+    return;
+  }
   const submit = event.submitter;
   if (submit) { submit.disabled = true; submit.dataset.originalText = submit.textContent; submit.textContent = tr('جاري إرسال طلبك…','Sending your order…'); }
   try {
@@ -355,6 +359,30 @@ renderCart();
 function installBahrFlowMotion() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('bahr-flow-ready');
+  // Persistent BAHR FLOW scroll progress, independent from one-time reveal animations.
+  if (!$('#flowProgress')) {
+    const bar = document.createElement('div');
+    bar.id = 'flowProgress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+  }
+  const parallaxTargets = $$('.hero-art, .story-photo, .reservation-art, .visit');
+  parallaxTargets.forEach((el) => el.classList.add('flow-parallax'));
+  let flowTick = false;
+  const updateFlow = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    document.documentElement.style.setProperty('--flow-progress', `${Math.min(1, window.scrollY / max) * 100}%`);
+    if (!reduce) parallaxTargets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const distance = (rect.top + rect.height / 2 - window.innerHeight / 2) / Math.max(1, window.innerHeight);
+      el.style.setProperty('--flow-scroll-y', `${Math.max(-12, Math.min(12, distance * -12))}px`);
+    });
+    flowTick = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!flowTick) { requestAnimationFrame(updateFlow); flowTick = true; }
+  }, { passive: true });
+  updateFlow();
   if (reduce) return;
 
   const revealTargets = [
@@ -377,6 +405,8 @@ function installBahrFlowMotion() {
   }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
   revealTargets.forEach((el) => observer.observe(el));
 
+  // Continuous ambient motion remains active throughout the entire page.
+  $$('.story-photo, .reservation-art, .hero-art').forEach((el, i) => el.classList.add(i % 2 ? 'flow-drift-alt' : 'flow-drift'));
   // Soft pointer depth on desktop; disabled on touch screens.
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.addEventListener('pointermove', (event) => {

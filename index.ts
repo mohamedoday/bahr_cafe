@@ -67,11 +67,17 @@ Deno.serve(async (request: Request) => {
       const slug = clean(item.product_slug, 40);
       const variantKey = clean(item.variant_key, 12);
       const quantity = Number(item.quantity);
-      if (!/^grinders-\d+$/.test(slug) || !["", "s", "m", "l"].includes(variantKey) ||
-          !Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
-        return reply(400, { error: "Invalid order item" });
+      const normalizedVariant = variantKey.toLowerCase();
+      if (!/^grinders-\d+$/.test(slug)) {
+        return reply(400, { error: "Invalid order item: product identifier" });
       }
-      normalized.push({ slug, variantKey, quantity });
+      if (!["", "s", "m", "l"].includes(normalizedVariant)) {
+        return reply(400, { error: "Invalid order item: size option" });
+      }
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
+        return reply(400, { error: "Invalid order item: quantity" });
+      }
+      normalized.push({ slug, variantKey: variantKey.toLowerCase(), quantity });
     }
 
     const slugs = [...new Set(normalized.map((item) => item.slug))];

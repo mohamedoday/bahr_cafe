@@ -21,8 +21,36 @@ function pill(status){const cls=['completed','confirmed','paid','ready'].include
 async function overview(){const [o,r,pr,c]=await Promise.all([get('orders','*',{order:'created_at',limit:100}),get('reservations','*',{order:'created_at',limit:100}),get('products','id,is_available'),get('categories','id,is_active')]);cache.orders=o;cache.reservations=r;const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Baghdad'});const todays=o.filter(x=>x.created_at?.slice(0,10)===today);const revenue=o.filter(x=>x.order_status==='completed').reduce((a,x)=>a+Number(x.total),0);const pending=o.filter(x=>x.order_status==='pending').length;$('#orderBadge').textContent=pending||'';$('#pageContent').innerHTML=`<div class="stats"><div class="stat"><span>طلبات اليوم</span><strong>${todays.length}</strong></div><div class="stat"><span>طلبات تنتظر التأكيد</span><strong>${pending}</strong></div><div class="stat"><span>إجمالي المكتمل</span><strong>${money(revenue)}</strong></div><div class="stat"><span>المنتجات المتاحة</span><strong>${pr.filter(x=>x.is_available).length}/${pr.length}</strong></div></div><div class="section-head"><h3>أحدث الطلبات</h3><button class="small-btn" data-go="orders">عرض الكل ←</button></div>${orderTable(o.slice(0,8))}<div class="section-head"><h3>الحجوزات القادمة</h3><button class="small-btn" data-go="reservations">عرض الكل ←</button></div>${reservationTable(r.slice(0,6))}`;bindGo()}
 function orderTable(rows){if(!rows.length)return '<div class="panel empty">لا توجد طلبات حتى الآن</div>';return `<div class="table-wrap"><table><thead><tr><th>رقم</th><th>العميل</th><th>النوع</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td>#${x.order_number}</td><td>${esc(x.customer_name)}<small class="muted" style="display:block">${esc(x.customer_phone)}</small></td><td>${({dine_in:'داخل الكافيه',pickup:'استلام',delivery:'توصيل'})[x.fulfillment_type]||x.fulfillment_type}</td><td>${money(x.total)}</td><td>${pill(x.order_status)}</td><td>${new Date(x.created_at).toLocaleString('ar-IQ')}</td><td><button class="small-btn" data-order="${x.id}">التفاصيل</button></td></tr>`).join('')}</tbody></table></div>`}
 function reservationTable(rows){if(!rows.length)return '<div class="panel empty">لا توجد حجوزات</div>';return `<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>التاريخ</th><th>الوقت</th><th>الأشخاص</th><th>الحالة</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.customer_name)}</td><td>${esc(x.customer_phone)}</td><td>${esc(x.reservation_date)}</td><td>${String(x.reservation_time).slice(0,5)}</td><td>${x.party_size}</td><td>${pill(x.status)}</td><td><button class="small-btn" data-res="${x.id}">تحديث</button></td></tr>`).join('')}</tbody></table></div>`}
-async function orders(){const rows=await get('orders','*',{order:'created_at'});cache.orders=rows;$('#orderBadge').textContent=rows.filter(x=>x.order_status==='pending').length||'';$('#pageContent').innerHTML=`<div class="toolbar"><input id="orderSearch" placeholder="بحث بالاسم أو الهاتف أو الرقم"><select id="orderFilter"><option value="">كل الحالات</option>${Object.entries(labels).filter(([k])=>['pending','confirmed','preparing','ready','out_for_delivery','completed','cancelled'].includes(k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div id="orderRows">${orderTable(rows)}</div>`;$('#orderSearch').oninput=filterOrders;$('#orderFilter').onchange=filterOrders;bindOrderButtons()}
-function filterOrders(){const q=$('#orderSearch').value.toLowerCase(),s=$('#orderFilter').value;const rows=cache.orders.filter(x=>(!s||x.order_status===s)&&(`${x.customer_name} ${x.customer_phone} ${x.order_number}`).toLowerCase().includes(q));$('#orderRows').innerHTML=orderTable(rows);bindOrderButtons()}
+async function orders(){
+ const rows=await get('orders','*',{order:'created_at'});
+ cache.orders=rows;
+ const groups=[
+  ['new','جديدة',['pending']],
+  ['active','مؤكدة وتجهيز',['confirmed','preparing']],
+  ['ready','جاهزة / توصيل',['ready','out_for_delivery']],
+  ['done','مكتملة',['completed']],
+  ['cancelled','ملغاة',['cancelled']]
+ ];
+ const count=(statuses)=>rows.filter(x=>statuses.includes(x.order_status)).length;
+ $('#orderBadge').textContent=count(['pending'])||'';
+ $('#pageContent').innerHTML=`<div class="toolbar"><input id="orderSearch" placeholder="ابحث باسم العميل أو الهاتف أو رقم الطلب"></div>
+ <div class="order-tabs" role="tablist" aria-label="تصنيفات الطلبات">${groups.map(([id,label,statuses],i)=>`<button type="button" class="order-tab ${i===0?'active':''}" role="tab" aria-selected="${i===0}" data-order-tab="${id}">${label}<span>${count(statuses)}</span></button>`).join('')}</div>
+ <div id="orderRows">${orderTable(rows.filter(x=>groups[0][2].includes(x.order_status)))}</div>`;
+ $('#orderSearch').oninput=()=>renderOrderTab();
+ document.querySelectorAll('[data-order-tab]').forEach(b=>b.onclick=()=>{
+   document.querySelectorAll('[data-order-tab]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',String(x===b))});
+   renderOrderTab();
+ });
+ function renderOrderTab(){
+  const active=document.querySelector('[data-order-tab].active')?.dataset.orderTab||'new';
+  const group=groups.find(x=>x[0]===active)||groups[0];
+  const q=$('#orderSearch').value.trim().toLowerCase();
+  const filtered=cache.orders.filter(x=>group[2].includes(x.order_status)&&(`${x.customer_name} ${x.customer_phone} ${x.order_number}`).toLowerCase().includes(q));
+  $('#orderRows').innerHTML=orderTable(filtered);
+  bindOrderButtons();
+ }
+ bindOrderButtons();
+}
 function bindOrderButtons(){document.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>orderDetail(b.dataset.order))}
 async function orderDetail(id){try{const o=cache.orders.find(x=>x.id===id);const items=await get('order_items','*');const lines=items.filter(x=>x.order_id===id);openModal(`الطلب #${o.order_number}`,`<div class="panel"><b>${esc(o.customer_name)}</b><p>${esc(o.customer_phone)} · ${{dine_in:'داخل الكافيه',pickup:'استلام',delivery:'توصيل'}[o.fulfillment_type]}</p>${o.delivery_address?`<p>${esc(o.delivery_address)}</p>`:''}${o.notes?`<p>ملاحظات: ${esc(o.notes)}</p>`:''}<hr>${lines.map(x=>`<p>${esc(x.product_name_ar)} × ${x.quantity} <b style="float:left">${money(x.line_total)}</b></p>`).join('')}<h3>الإجمالي: ${money(o.total)}</h3></div><label>حالة الطلب<select id="orderStatus">${['pending','confirmed','preparing','ready','out_for_delivery','completed','cancelled'].map(s=>`<option value="${s}" ${o.order_status===s?'selected':''}>${labels[s]}</option>`).join('')}</select></label><div class="modal-actions"><button class="primary" id="saveOrder">حفظ الحالة</button></div>`);$('#saveOrder').onclick=async()=>{const {error}=await db.from('orders').update({order_status:$('#orderStatus').value,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;closeModal();toast('تم تحديث الطلب');loadPage(page)}}catch(e){fail(e)}}
 async function reservations(){const rows=await get('reservations','*',{order:'reservation_date'});cache.reservations=rows;$('#pageContent').innerHTML=`<div class="toolbar"><input id="resSearch" placeholder="بحث بالاسم أو الهاتف"><select id="resFilter"><option value="">كل الحالات</option>${['pending','confirmed','rejected','postponed','completed','cancelled'].map(s=>`<option value="${s}">${labels[s]}</option>`).join('')}</select></div><div id="resRows">${reservationTable(rows)}</div>`;$('#resSearch').oninput=filterReservations;$('#resFilter').onchange=filterReservations;bindReservationButtons()}

@@ -65,3 +65,22 @@ body.cart-open{overflow:hidden}
 @keyframes cartLineIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes cartAdded{0%{box-shadow:0 0 0 0 #c8a86c00}35%{box-shadow:0 0 0 5px #c8a86c55}100%{box-shadow:0 0 0 0 #c8a86c00}}
 @media(prefers-reduced-motion:reduce){.cart-drawer,.cart-line,.product-card.cart-added{animation:none!important;transition:none!important}}
+
+
+/* BAHR FLOW™ persistent motion layer */
+#flowProgress{position:fixed;z-index:1000;top:0;right:0;width:var(--flow-progress,0%);height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 12px rgba(200,168,108,.45);pointer-events:none;transition:width .08s linear}
+.flow-drift{animation:bahr-drift 8s ease-in-out infinite}
+.flow-drift-alt{animation:bahr-drift-alt 10s ease-in-out infinite}
+@keyframes bahr-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
+@keyframes bahr-drift-alt{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,8px,0)}}
+.flow-reveal{will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){#flowProgress{display:none}.flow-drift,.flow-drift-alt{animation:none!important}.flow-reveal{opacity:1!important;transform:none!important}}
+
+.order-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+.order-tab{display:flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid var(--line,rgba(232,218,190,.14));background:var(--panel,#191a16);color:var(--cream,#eee9dd);cursor:pointer;border-radius:10px;transition:background .25s,border-color .25s,transform .25s}
+.order-tab:hover{transform:translateY(-2px);border-color:var(--gold,#c8a86c)}
+.order-tab.active{background:rgba(200,168,108,.15);border-color:var(--gold,#c8a86c);color:var(--gold2,#e4c98e)}
+.order-tab span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:20px;background:rgba(255,255,255,.08);font-size:11px}
+
+.flow-parallax{translate:0 var(--flow-scroll-y,0px);transition:translate .12s linear}
+@media(prefers-reduced-motion:reduce){.flow-parallax{translate:none!important}}
