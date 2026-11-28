@@ -83,7 +83,7 @@ function renderProducts() {
   $('#menuStatus').textContent = tr(`${list.length} منتج`, `${list.length} items`);
   $('#productGrid').innerHTML = list.map((product) => `
     <article class="product-card" data-product-card="${escapeHtml(product.id)}">
-      <div class="product-image">${product.imageUrl ? `<img loading="lazy" src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.nameAr)}" onerror="this.style.display='none'">` : ''}</div>
+      <div class="product-image">${product.imageUrl ? `<img loading="lazy" decoding="async" src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.nameAr)}" onerror="this.onerror=null;this.src='/images/item-01.webp';this.classList.add('image-fallback')">` : ''}</div>
       <div class="product-info">
         <div class="product-category">${escapeHtml(lang === 'ar' ? product.categoryAr : product.categoryEn)}</div>
         <h3>${escapeHtml(lang === 'ar' ? product.nameAr : product.nameEn)}</h3>
