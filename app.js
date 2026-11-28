@@ -95,7 +95,43 @@ function statusText(status){const pair=statusLabels[status];return pair?tr(pair[
 function notifyStatusChange(kind,status){const message=kind==='order'?tr('تغيّرت حالة طلبك إلى: ','Your order status changed to: '):tr('تغيّرت حالة حجزك إلى: ','Your reservation status changed to: ');toast(message+statusText(status));if('Notification'in window&&Notification.permission==='granted'){try{new Notification('BAHR Coffee House',{body:message+statusText(status),icon:'/brand.svg',tag:'bahr-status-'+kind});}catch{}}}
 function switchTrackingTab(type){const order=type==='order';document.querySelectorAll('[data-track-tab]').forEach(b=>{const active=b.dataset.trackTab===type;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});$('#orderTrackForm').classList.toggle('hidden',!order);$('#orderTrackResult').classList.toggle('hidden',!order);$('#trackForm').classList.toggle('hidden',order);$('#trackResult').classList.toggle('hidden',order);}
 function startTrackingPolling(){if(trackingPoller)clearInterval(trackingPoller);trackingPoller=setInterval(()=>{if(!activeTracking)return;if(activeTracking.type==='order')lookupOrder(activeTracking.number,activeTracking.phone,{silent:true});else lookupReservation(activeTracking.code,activeTracking.phone,{silent:true});},TRACK_POLL_MS);}
-function resumeLastTracking(){const type=localStorage.getItem('bahr:lastTrackingType');if(type==='reservation'){try{const r=JSON.parse(sessionStorage.getItem('bahr:lastReservation')||'null');if(r?.reference_code&&r?.customer_phone){switchTrackingTab('reservation');lookupReservation(r.reference_code,r.customer_phone,{silent:true});return;}}catch{}}try{const o=JSON.parse(localStorage.getItem('bahr:lastOrder')||'null');if(o?.order_number&&o?.customer_phone){switchTrackingTab('order');lookupOrder(o.order_number,o.customer_phone,{silent:true});return;}}catch{}try{const r=JSON.parse(sessionStorage.getItem('bahr:lastReservation')||'null');if(r?.reference_code&&r?.customer_phone){switchTrackingTab('reservation');lookupReservation(r.reference_code,r.customer_phone,{silent:true});}}catch{}}
+function resumeLastTracking(){const type=localStorage.getItem('bahr:lastTrackingType');if(type==='reservation'){try{const r=JSON.parse(localStorage.getItem('bahr:lastReservation')||sessionStorage.getItem('bahr:lastReservation')||'null');if(r?.reference_code&&r?.customer_phone){switchTrackingTab('reservation');lookupReservation(r.reference_code,r.customer_phone,{silent:true});return;}}catch{}}try{const o=JSON.parse(localStorage.getItem('bahr:lastOrder')||'null');if(o?.order_number&&o?.customer_phone){switchTrackingTab('order');lookupOrder(o.order_number,o.customer_phone,{silent:true});return;}}catch{}try{const r=JSON.parse(localStorage.getItem('bahr:lastReservation')||sessionStorage.getItem('bahr:lastReservation')||'null');if(r?.reference_code&&r?.customer_phone){switchTrackingTab('reservation');lookupReservation(r.reference_code,r.customer_phone,{silent:true});}}catch{}}
+
+function openTrackingFromNotification(){
+  const params=new URLSearchParams(window.location.search);
+  const type=params.get('bahr_track');
+  if(type!=='order'&&type!=='reservation')return false;
+  const number=params.get('number')||'';
+  const code=(params.get('code')||'').toUpperCase();
+  history.replaceState(null,'',window.location.pathname+window.location.hash);
+  modal('trackModal',true);
+  if(type==='order'){
+    switchTrackingTab('order');
+    let saved=null;try{saved=JSON.parse(localStorage.getItem('bahr:lastOrder')||'null')}catch{}
+    if(saved&&String(saved.order_number)===String(number)&&saved.customer_phone){
+      $('#orderTrackForm').classList.add('hidden');
+      lookupOrder(saved.order_number,saved.customer_phone);
+    }else{
+      $('#orderTrackForm').classList.remove('hidden');
+      $('#orderTrackResult').innerHTML='';
+      $('#orderTrackForm').elements.order_number.value=number;
+      $('#orderTrackForm').elements.phone.focus();
+    }
+  }else{
+    switchTrackingTab('reservation');
+    let saved=null;try{saved=JSON.parse(localStorage.getItem('bahr:lastReservation')||sessionStorage.getItem('bahr:lastReservation')||'null')}catch{}
+    if(saved&&String(saved.reference_code).toUpperCase()===code&&saved.customer_phone){
+      $('#trackForm').classList.add('hidden');
+      lookupReservation(saved.reference_code,saved.customer_phone);
+    }else{
+      $('#trackForm').classList.remove('hidden');
+      $('#trackResult').innerHTML='';
+      $('#trackForm').elements.reference_code.value=code;
+      $('#trackForm').elements.phone.focus();
+    }
+  }
+  return true;
+}
 
 const categories = [
  ['summer','مشروبات الصيف','Summer drinks','انتعاش يرافق يومك'],
@@ -422,6 +458,7 @@ $('#reservationForm').onsubmit = async (event) => {
     const code = result.reservation?.reference_code || '';
     const phone = String(form.get('phone') || '');
     sessionStorage.setItem('bahr:lastReservation', JSON.stringify({ reference_code: code, customer_phone: phone }));
+    localStorage.setItem('bahr:lastReservation', JSON.stringify({ reference_code: code, customer_phone: phone }));
     localStorage.setItem('bahr:lastTrackingType','reservation');
     modal('trackModal', true);
     switchTrackingTab('reservation');
@@ -444,6 +481,8 @@ async function lookupReservation(referenceCode, phone, options={}) {
     const code=String(referenceCode||'').trim().toUpperCase();
     const previous=activeTracking?.type==='reservation'&&activeTracking.code===code?activeTracking.status:null;
     activeTracking={type:'reservation',code,phone,status:r.status};
+    localStorage.setItem('bahr:lastReservation',JSON.stringify({reference_code:code,customer_phone:phone}));
+    localStorage.setItem('bahr:lastTrackingType','reservation');
     if(previous&&previous!==r.status)notifyStatusChange('reservation',r.status);
     const status = statusText(r.status);
     const date = r.status === 'postponed' && r.rescheduled_date ? r.rescheduled_date : r.reservation_date;
@@ -465,6 +504,8 @@ async function lookupOrder(orderNumber,phone,options={}) {
     const number=String(orderNumber);
     const previous=activeTracking?.type==='order'&&activeTracking.number===number?activeTracking.status:null;
     activeTracking={type:'order',number,phone,status:o.order_status};
+    localStorage.setItem('bahr:lastOrder',JSON.stringify({order_number:number,customer_phone:phone}));
+    localStorage.setItem('bahr:lastTrackingType','order');
     if(previous&&previous!==o.order_status)notifyStatusChange('order',o.order_status);
     const updated=new Date(o.updated_at||o.created_at).toLocaleString(lang==='ar'?'ar-IQ':'en-GB');
     $('#orderTrackResult').innerHTML=`<div class="track-card"><span class="booking-check">✓</span><div class="track-status">${statusText(o.order_status)}</div><p>${tr('رقم الطلب','Order number')}</p><strong dir="ltr">#${escapeHtml(o.order_number)}</strong><p>${tr('الإجمالي','Total')}: ${money(o.total)}</p><p>${tr('نوع الطلب','Order type')}: ${({dine_in:tr('داخل الكافيه','Dine in'),pickup:tr('استلام','Pickup'),delivery:tr('توصيل','Delivery')})[o.fulfillment_type]||''}</p><small>${tr('آخر تحديث','Last update')}: ${escapeHtml(updated)}</small><button type="button" class="text-link" id="refreshMyOrder">${tr('تحديث الحالة','Refresh status')} ↻</button></div>`;
@@ -511,7 +552,7 @@ $$('.nav a').forEach((link) => link.addEventListener('click', () => $('.nav').cl
 installBahrFlowMotion();
 load();
 renderCart();
-resumeLastTracking();
+if(!openTrackingFromNotification())resumeLastTracking();
 
 
 /* BAHR FLOW™ — the house motion language */
