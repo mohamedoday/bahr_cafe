@@ -7,11 +7,12 @@ self.addEventListener('push', event => {
     icon: '/brand.svg',
     badge: '/brand.svg',
     tag: data.tag || 'bahr-status',
-    data: { url: data.url || '/#tracking' },
+    data: { url: data.url || '/' },
     renotify: true
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
+
 self.addEventListener('notificationclick', event => {
   event.notification.close();
   const target = new URL(event.notification.data?.url || '/', self.location.origin).href;
