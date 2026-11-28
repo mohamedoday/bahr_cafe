@@ -20,6 +20,90 @@ let category = null;
 let lang = 'ar';
 
 const API = 'https://xkkshdbanqcnjejxgpjn.supabase.co/functions/v1/public-cafe-api';
+
+const PUSH_API = 'https://xkkshdbanqcnjejxgpjn.supabase.co/functions/v1/push-api';
+const PUSH_ANON_KEY = 'sb_publishable_uFDQ2w3mrNqtUvlqPV3ZPA_ILiu6wnJ';
+
+function decodeVapidKey(value) {
+  const padding = '='.repeat((4 - value.length % 4) % 4);
+  const base64 = (value + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const raw = atob(base64);
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+}
+
+async function pushRequest(payload) {
+  const response = await fetch(PUSH_API, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: PUSH_ANON_KEY
+    },
+    body: JSON.stringify(payload)
+  });
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.error || 'تعذر إعداد الإشعارات');
+  }
+  return data;
+}
+
+async function enablePushForCurrentTracking() {
+  if (!activeTracking) {
+    throw new Error('ابحث عن طلبك أو حجزك أولاً.');
+  }
+
+  if (
+    !('serviceWorker' in navigator) ||
+    !('PushManager' in window) ||
+    !('Notification' in window)
+  ) {
+    throw new Error('متصفحك لا يدعم إشعارات الويب.');
+  }
+
+  const permission = await Notification.requestPermission();
+  if (permission !== 'granted') {
+    throw new Error('لم يتم منح إذن الإشعارات.');
+  }
+
+  const registration = await navigator.serviceWorker.register('/sw.js', {
+    scope: '/'
+  });
+
+  const keyData = await pushRequest({ operation: 'public_key' });
+  if (!keyData.public_key) {
+    throw new Error('مفتاح الإشعارات العام غير متوفر.');
+  }
+
+  let subscription = await registration.pushManager.getSubscription();
+
+  if (!subscription) {
+    subscription = await registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: decodeVapidKey(keyData.public_key)
+    });
+  }
+
+  const target = activeTracking.type === 'order'
+    ? {
+        type: 'order',
+        order_number: Number(activeTracking.number)
+      }
+    : {
+        type: 'reservation',
+        reference_code: activeTracking.code
+      };
+
+  await pushRequest({
+    operation: 'subscribe',
+    target,
+    subscription: subscription.toJSON(),
+    customer_phone: activeTracking.phone
+  });
+
+  return true;
+}
+
 let activeTracking = null;
 let trackingPoller = null;
 const TRACK_POLL_MS = 20000;
@@ -256,7 +340,24 @@ document.querySelectorAll('[data-track-tab]').forEach(button=>button.addEventLis
   if(type==='order'){try{const o=JSON.parse(localStorage.getItem('bahr:lastOrder')||'null');if(o?.order_number){$('#orderTrackForm').classList.add('hidden');lookupOrder(o.order_number,o.customer_phone);}}catch{}}
   else{try{const r=JSON.parse(sessionStorage.getItem('bahr:lastReservation')||'null');if(r?.reference_code){$('#trackForm').classList.add('hidden');lookupReservation(r.reference_code,r.customer_phone);}}catch{}}
 }));
-$('#enableStatusNotifications').onclick=async()=>{if(!('Notification'in window)){toast(tr('متصفحك لا يدعم إشعارات النظام.','This browser does not support notifications.'));return;}const permission=await Notification.requestPermission();toast(permission==='granted'?tr('تم تفعيل إشعارات الحالة.','Status notifications enabled.'):tr('لم يتم منح إذن الإشعارات.','Notification permission was not granted.'));};
+$('#enable
+$('#enableStatusNotifications').onclick = async (event) => {
+  const button = event.currentTarget;
+  button.disabled = true;
+
+  try {
+    await enablePushForCurrentTracking();
+    toast(tr(
+      'تم تفعيل إشعارات حالة طلبك أو حجزك.',
+      'Push notifications enabled.'
+    ));
+  } catch (error) {
+    toast(error.message || 'تعذر تفعيل الإشعارات.');
+  } finally {
+    button.disabled = false;
+  }
+};
+
 $$('[data-close]').forEach((button) => button.addEventListener('click', () => { modal(button.dataset.close, false); if (button.dataset.close === 'trackModal') { $('#trackForm').classList.remove('hidden'); $('#trackResult').innerHTML = ''; $('#orderTrackForm').classList.remove('hidden'); $('#orderTrackResult').innerHTML=''; } }));
 $$('.modal').forEach((element) => element.addEventListener('click', (event) => {
   if (event.target === element) element.classList.remove('show');
