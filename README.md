@@ -48,3 +48,6 @@ supabase functions deploy public-cafe-api --project-ref xkkshdbanqcnjejxgpjn
 - الدالة عامة لأن العملاء يرسلون الطلبات دون تسجيل دخول. قبل الإعلان التجاري الواسع، أضف حماية إساءة الاستخدام مثل Cloudflare Turnstile أو rate limiting على مستوى الخادم، وراقب سجلات الدالة.
 - لوحة الإدارة وتسجيل دخول الموظفين غير مشمولين بهذه النسخة؛ لم يتم ترك خادم الإدارة القديم أو ملفات JSON في مسار الإنتاج.
 - الصور تستعمل روابط CDN الموجودة في بيانات المنيو الأصلية؛ استمرار عرضها يعتمد على بقاء المصدر متاحاً.
+
+## Admin dashboard
+The BAHR CONTROL dashboard is available at `/admin`. Run `supabase/migrations/20261128_admin_dashboard_rls.sql`, create an Auth user in Supabase, then promote that user to `owner` using the commented bootstrap SQL at the end of the migration. No credentials are hard-coded. Managers/owners manage products and categories; staff/manager/owner process orders and reservations.
