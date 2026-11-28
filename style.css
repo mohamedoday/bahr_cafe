@@ -2,3 +2,66 @@
 @media(max-width:1050px){.hero{padding-inline:7%}.section{padding:100px 7%}.product-grid{grid-template-columns:repeat(3,1fr)}.hero-art{transform:scale(.85)}.visit-details{gap:18px}}@media(max-width:760px){.topbar{height:72px;padding:0 5%}.nav{display:none;position:absolute;top:72px;right:0;left:0;background:#171813;padding:25px;flex-direction:column;gap:20px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.menu-toggle{display:block}.brand img{width:36px;height:36px}.brand b{font-size:15px}.cart-pill{padding:8px 10px}.hero{height:auto;min-height:850px;grid-template-columns:1fr;padding:130px 7% 75px}.hero h1{font-size:54px}.hero-desc{font-size:12px}.hero-art{height:340px;transform:scale(.8);margin-top:-5px}.hero-meta{margin-top:42px}.hero-bottom{left:7%;right:7%}.section{padding:82px 7%}.story-grid{grid-template-columns:1fr;gap:22px}.story h2,.menu-heading h2,.reservation h2,.visit h2{font-size:50px}.story-photo{height:300px;margin-top:45px}.photo-note{right:25px;bottom:30px}.menu-heading{display:block}.menu-heading>p{margin-top:25px}.menu-tools{display:block;margin:40px 0 25px}.category-list{flex-wrap:nowrap;overflow:auto;padding-bottom:14px}.category-btn{white-space:nowrap}.search-box{margin-top:10px}.search-box input{width:100%}.product-grid{grid-template-columns:repeat(2,1fr);gap:12px}.product-image{height:145px}.product-info{padding:13px 11px}.product-info h3{font-size:10px}.product-price{font-size:10px}.reservation{grid-template-columns:1fr;gap:25px}.reservation-art{height:260px;order:2}.reservation-word{font-size:62px}.reservation-ring{width:210px;height:210px}.visit{display:block}.visit-details{margin-top:55px;grid-template-columns:1fr 1fr;gap:30px}.footer{padding:25px 7%;flex-wrap:wrap;gap:20px}.footer>span{order:3;width:100%}}@media(max-width:390px){.product-grid{grid-template-columns:1fr 1fr}.product-image{height:125px}.hero h1{font-size:47px}.hero-cta{gap:15px}.btn{padding:15px 16px}.visit-details{grid-template-columns:1fr}}
 
 .reservation-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.track-link{border:0;background:none;cursor:pointer}.track-result{margin-top:18px}.track-success,.track-card{padding:18px;background:#11120f;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}.track-success strong{font:700 22px 'DM Sans';letter-spacing:3px;color:var(--gold2)}.track-card .track-status{font-size:19px;color:var(--gold2);font-weight:600}.track-card p{margin:0;color:#bdb6a7;font-size:11px}.track-card>strong{font:600 15px 'DM Sans';color:var(--cream)}.track-card small,.track-success small{font-size:10px;color:var(--muted);line-height:1.8}.track-error{font-size:11px;color:#e6a19a;line-height:1.8}.reservation-actions .text-link{padding:12px 0}@media(max-width:600px){.reservation-actions{align-items:stretch;flex-direction:column;gap:12px}.reservation-actions .btn{width:100%}}
+
+/* BAHR FLOW™ — signature motion system */
+:root{--flow-ease:cubic-bezier(.2,.75,.2,1);--flow-gold:rgba(201,173,120,.42)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.bahr-flow-ready .flow-reveal{opacity:0;transform:translate3d(0,26px,0);transition:opacity .78s var(--flow-ease),transform .9s var(--flow-ease);transition-delay:var(--flow-delay,0ms);will-change:opacity,transform}
+.bahr-flow-ready .flow-reveal.flow-in{opacity:1;transform:translate3d(0,0,0)}
+.hero-art{transform:translate3d(var(--flow-x,0),var(--flow-y,0),0);transition:transform .45s var(--flow-ease)}
+.hero-art img,.story-photo img{transition:transform 1.2s var(--flow-ease),filter 1.2s var(--flow-ease)}
+.hero-art:hover img,.story-photo:hover img{transform:scale(1.035)}
+.product-card{transition:transform .55s var(--flow-ease),border-color .45s ease,box-shadow .55s ease}
+.product-card:hover{transform:translateY(-7px);box-shadow:0 18px 45px #0003;border-color:var(--flow-gold)}
+.product-image img{transition:transform .9s var(--flow-ease),filter .7s ease}
+.category-btn,.btn,.add-btn,.text-link,.nav a{transition:color .3s ease,background-color .3s ease,border-color .3s ease,transform .35s var(--flow-ease)}
+.btn:hover,.add-btn:hover{transform:translateY(-2px)}
+.btn:active,.add-btn:active{transform:translateY(0) scale(.97)}
+.section-kicker span:first-child{transition:color .4s ease}
+.reservation-ring{animation:flow-orbit 28s linear infinite}
+.reservation-word{animation:flow-breathe 7s ease-in-out infinite;transform-origin:center}
+@keyframes flow-orbit{to{transform:rotate(360deg)}}
+@keyframes flow-breathe{0%,100%{opacity:.58;letter-spacing:-9px}50%{opacity:.9;letter-spacing:-5px}}
+.booking-check{width:38px;height:38px;border:1px solid var(--flow-gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:20px;animation:flow-pop .55s var(--flow-ease) both}
+@keyframes flow-pop{0%{opacity:0;transform:scale(.55)}75%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+.track-card,.track-success{animation:flow-card-in .5s var(--flow-ease) both}
+@keyframes flow-card-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bahr-flow-ready .flow-reveal{opacity:1;transform:none;transition:none}.reservation-ring,.reservation-word,.booking-check{animation:none!important}*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* BAHR CART ENGINE — tactile, persistent, RTL-aware */
+.cart-drawer{left:auto;right:0;transform:translateX(105%);width:min(460px,100vw);padding:clamp(20px,4vw,32px);box-shadow:-28px 0 80px #0007;transition:transform .52s cubic-bezier(.22,.8,.22,1),visibility .52s;will-change:transform}
+.cart-drawer.open{transform:translateX(0)}
+body.ltr .cart-drawer{right:auto;left:0;transform:translateX(-105%)}
+body.ltr .cart-drawer.open{transform:translateX(0)}
+body.cart-open{overflow:hidden}
+.cart-items{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#786343 transparent}
+.cart-line{display:flex;flex-direction:column;gap:13px;padding:17px 0;animation:cartLineIn .38s cubic-bezier(.2,.8,.2,1) both}
+.cart-line-main{display:flex;align-items:center;gap:13px;min-width:0}
+.cart-thumb{width:66px;height:66px;object-fit:cover;border:1px solid var(--line);background:#24251f}
+.cart-line-copy{display:grid;gap:5px;min-width:0;flex:1}
+.cart-line-copy h4{font-size:12px;margin:0;line-height:1.7}
+.cart-line-copy small{font-size:10px;color:var(--muted)}
+.cart-line-total{font:12px 'DM Sans';color:var(--gold2)}
+.cart-line-actions{display:flex;align-items:center;justify-content:space-between;padding-inline-start:79px}
+.qty-controls{gap:12px}
+.qty-controls button{width:32px;height:32px;border:1px solid #65543a;background:#24251f;color:var(--gold2);font-size:17px;transition:background .2s,transform .2s}
+.qty-controls button:active{transform:scale(.9);background:#51432d}
+.qty-controls b{min-width:18px;text-align:center;font:12px 'DM Sans'}
+.cart-remove{border:0;background:transparent;color:#b9a58a;text-decoration:underline;text-underline-offset:4px;font-size:10px;cursor:pointer;padding:8px}
+.cart-empty{min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;color:var(--muted)}
+.cart-empty-icon{width:60px;height:60px;border:1px solid #9c8055;border-radius:50%;display:grid;place-items:center;color:var(--gold);font:28px 'DM Sans'}
+.cart-empty h4{font-size:15px;color:var(--cream);font-weight:400;margin:4px 0 0}
+.cart-empty p{font-size:10px;line-height:1.9;max-width:230px;margin:0}
+.cart-bottom{padding-top:20px;background:#191a16}
+.cart-bottom .btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.order-summary{padding:14px 15px;margin:0 0 17px;background:#11120f;border:1px solid var(--line)}
+.order-summary-head,.order-summary-line{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.order-summary-head{padding-bottom:10px;border-bottom:1px solid var(--line);font-size:11px}
+.order-summary-head strong,.order-summary-line b{color:var(--gold2);font:11px 'DM Sans';white-space:nowrap}
+.order-summary-line{padding-top:9px;font-size:9px;color:#c4bdaf}
+.product-card.cart-added{animation:cartAdded .55s cubic-bezier(.2,.8,.2,1)}
+.add-btn{position:relative;overflow:hidden}
+.add-btn:active{transform:scale(.88)}
+@keyframes cartLineIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cartAdded{0%{box-shadow:0 0 0 0 #c8a86c00}35%{box-shadow:0 0 0 5px #c8a86c55}100%{box-shadow:0 0 0 0 #c8a86c00}}
+@media(prefers-reduced-motion:reduce){.cart-drawer,.cart-line,.product-card.cart-added{animation:none!important;transition:none!important}}

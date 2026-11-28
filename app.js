@@ -2,7 +2,20 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
 let products = [];
-let cart = [];
+const CART_STORAGE_KEY = 'bahr:cart:v2';
+let cart = loadSavedCart();
+function loadSavedCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+    return Array.isArray(saved) ? saved.filter((x) => x && typeof x.id === 'string' && Number.isInteger(x.qty) && x.qty > 0 && Number.isFinite(x.price)) : [];
+  } catch { return []; }
+}
+function persistCart() {
+  try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch { /* storage may be unavailable */ }
+}
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>\"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[char]));
+}
 let category = 'all';
 let lang = 'ar';
 
@@ -36,6 +49,10 @@ async function load() {
     $('#menuStatus').textContent = tr(`تم تحميل ${products.length} منتجاً`, `${products.length} products loaded`);
     renderCategories();
     renderProducts();
+    const validIds = new Set(products.map((item) => item.id));
+    cart = cart.filter((item) => validIds.has(item.id));
+    persistCart();
+    renderCart();
   } catch {
     $('#menuStatus').textContent = tr('تعذر تحميل المنيو حالياً.', 'Could not load the menu.');
   }
@@ -65,37 +82,40 @@ function renderProducts() {
 
   $('#menuStatus').textContent = tr(`${list.length} منتج`, `${list.length} items`);
   $('#productGrid').innerHTML = list.map((product) => `
-    <article class="product-card">
-      <div class="product-image">${product.imageUrl ? `<img loading="lazy" src="${product.imageUrl}" alt="${product.nameAr}" onerror="this.style.display='none'">` : ''}</div>
+    <article class="product-card" data-product-card="${escapeHtml(product.id)}">
+      <div class="product-image">${product.imageUrl ? `<img loading="lazy" src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.nameAr)}" onerror="this.style.display='none'">` : ''}</div>
       <div class="product-info">
-        <div class="product-category">${lang === 'ar' ? product.categoryAr : product.categoryEn}</div>
-        <h3>${lang === 'ar' ? product.nameAr : product.nameEn}</h3>
-        ${product.sizes?.length ? `<select class="size-select" id="size-${product.id}">${product.sizes.map((size) => `<option value="${size.key}">${lang === 'ar' ? size.label : size.key.toUpperCase()} — ${money(size.price)}</option>`).join('')}</select>` : ''}
+        <div class="product-category">${escapeHtml(lang === 'ar' ? product.categoryAr : product.categoryEn)}</div>
+        <h3>${escapeHtml(lang === 'ar' ? product.nameAr : product.nameEn)}</h3>
+        ${product.sizes?.length ? `<select class="size-select" data-size-for="${escapeHtml(product.id)}" aria-label="${tr('اختر الحجم','Choose size')}">${product.sizes.map((size) => `<option value="${escapeHtml(size.key)}">${escapeHtml(lang === 'ar' ? size.label : size.key.toUpperCase())} — ${money(size.price)}</option>`).join('')}</select>` : ''}
         <div class="product-bottom">
-          <span class="product-price">${product.sizes?.length ? tr('يبدأ من ', 'From ') + money(product.sizes[0].price) : money(product.price)}</span>
-          <button class="add-btn" data-add="${product.id}" aria-label="Add ${product.nameEn}">+</button>
+          <span class="product-price" data-price-for="${escapeHtml(product.id)}">${product.sizes?.length ? tr('يبدأ من ', 'From ') + money(product.sizes[0].price) : money(product.price)}</span>
+          <button class="add-btn" type="button" data-add="${escapeHtml(product.id)}" aria-label="${tr('أضف للسلة','Add to cart')}">+</button>
         </div>
       </div>
     </article>`).join('') || `<p>${tr('ما لقينا نتائج. جرّب كلمة ثانية.', 'No results found.')}</p>`;
-
-  $$('[data-add]').forEach((button) => button.addEventListener('click', () => addToCart(button.dataset.add)));
 }
 
 function addToCart(id) {
   const product = products.find((item) => item.id === id);
-  if (!product) return;
-  const selectedKey = $(`#size-${id}`)?.value || '';
+  if (!product) return toast(tr('هذا المنتج غير متاح حالياً', 'This item is unavailable'));
+  const selectedKey = $(`[data-size-for="${CSS.escape(id)}"]`)?.value || '';
   const selectedSize = product.sizes?.find((size) => size.key === selectedKey);
-  const key = `${id}:${selectedKey}`;
+  if (product.sizes?.length && !selectedSize) return toast(tr('اختار حجم المنتج أولاً', 'Choose a size first'));
+  const key = `${id}:${selectedKey || 'default'}`;
   const existing = cart.find((item) => item.key === key);
-  if (existing) existing.qty += 1;
+  if (existing) existing.qty = Math.min(50, existing.qty + 1);
   else cart.push({
     key, id, sizeKey: selectedKey, sizeLabel: selectedSize?.label || '',
-    price: selectedSize?.price ?? product.price, qty: 1,
-    nameAr: product.nameAr, nameEn: product.nameEn,
+    price: Number(selectedSize?.price ?? product.price), qty: 1,
+    nameAr: product.nameAr, nameEn: product.nameEn, imageUrl: product.imageUrl || ''
   });
+  persistCart();
   renderCart();
-  toast(tr('انضاف للسلة', 'Added to cart'));
+  const card = $(`[data-product-card="${CSS.escape(id)}"]`);
+  card?.classList.remove('cart-added');
+  requestAnimationFrame(() => card?.classList.add('cart-added'));
+  toast(tr('انضاف للسلة ✓', 'Added to your cart ✓'));
 }
 
 function renderCart() {
@@ -104,29 +124,61 @@ function renderCart() {
   $('#cartCount').textContent = count;
   $('#cartTotal').textContent = money(total);
   $('#cartItems').innerHTML = cart.length ? cart.map((item) => `
-    <div class="cart-line">
-      <div><h4>${lang === 'ar' ? item.nameAr : item.nameEn}</h4><small>${item.sizeLabel || ''} · ${money(item.price)}</small></div>
-      <div class="qty-controls"><button data-minus="${item.key}">−</button><b>${item.qty}</b><button data-plus="${item.key}">+</button></div>
-    </div>`).join('') : `<p style="color:#aaa;font-size:12px;text-align:center;padding:50px 0">${tr('سلتك فارغة حالياً', 'Your cart is empty')}</p>`;
-  $$('[data-minus]').forEach((button) => button.addEventListener('click', () => changeQty(button.dataset.minus, -1)));
-  $$('[data-plus]').forEach((button) => button.addEventListener('click', () => changeQty(button.dataset.plus, 1)));
+    <article class="cart-line" data-cart-line="${escapeHtml(item.key)}">
+      <div class="cart-line-main">
+        ${item.imageUrl ? `<img class="cart-thumb" src="${escapeHtml(item.imageUrl)}" alt="" loading="lazy">` : ''}
+        <div class="cart-line-copy"><h4>${escapeHtml(lang === 'ar' ? item.nameAr : item.nameEn)}</h4><small>${escapeHtml(item.sizeLabel || tr('الحجم الافتراضي','Regular'))} · ${money(item.price)}</small><b class="cart-line-total">${money(item.qty * item.price)}</b></div>
+      </div>
+      <div class="cart-line-actions"><div class="qty-controls"><button type="button" data-cart-action="minus" data-cart-key="${escapeHtml(item.key)}" aria-label="${tr('تقليل الكمية','Decrease quantity')}">−</button><b>${item.qty}</b><button type="button" data-cart-action="plus" data-cart-key="${escapeHtml(item.key)}" aria-label="${tr('زيادة الكمية','Increase quantity')}">+</button></div><button type="button" class="cart-remove" data-cart-action="remove" data-cart-key="${escapeHtml(item.key)}">${tr('حذف','Remove')}</button></div>
+    </article>`).join('') : `<div class="cart-empty"><span class="cart-empty-icon">B.</span><h4>${tr('سلتك تنتظر اختيارك','Your cart is waiting')}</h4><p>${tr('أضف مشروبك المفضل وراح يظهر هنا.','Add your favourites and they will appear here.')}</p><button type="button" class="text-link" id="cartBrowse">${tr('تصفح المنيو','Explore the menu')} ↗</button></div>`;
+  $('#checkoutOpen').disabled = !cart.length;
+  $('#checkoutOpen').classList.toggle('is-disabled', !cart.length);
 }
 
 function changeQty(key, amount) {
   const item = cart.find((entry) => entry.key === key);
   if (!item) return;
-  item.qty += amount;
-  if (item.qty <= 0) cart = cart.filter((entry) => entry.key !== key);
+  item.qty = Math.max(0, Math.min(50, item.qty + amount));
+  if (!item.qty) cart = cart.filter((entry) => entry.key !== key);
+  persistCart();
   renderCart();
 }
 
+// Delegated handlers survive every menu/cart re-render and avoid duplicate listeners.
+document.addEventListener('click', (event) => {
+  const add = event.target.closest('[data-add]');
+  if (add) { addToCart(add.dataset.add); return; }
+  const action = event.target.closest('[data-cart-action]');
+  if (action) {
+    const key = action.dataset.cartKey;
+    if (action.dataset.cartAction === 'plus') changeQty(key, 1);
+    if (action.dataset.cartAction === 'minus') changeQty(key, -1);
+    if (action.dataset.cartAction === 'remove') { cart = cart.filter((item) => item.key !== key); persistCart(); renderCart(); }
+    return;
+  }
+  if (event.target.closest('#cartBrowse')) { closeCart(); $('#menu').scrollIntoView({behavior:'smooth'}); }
+});
+
+document.addEventListener('change', (event) => {
+  const select = event.target.closest('[data-size-for]');
+  if (!select) return;
+  const product = products.find((item) => item.id === select.dataset.sizeFor);
+  const size = product?.sizes?.find((item) => item.key === select.value);
+  const price = $(`[data-price-for="${CSS.escape(select.dataset.sizeFor)}"]`);
+  if (size && price) price.textContent = money(size.price);
+});
+
 function openCart() {
+  renderCart();
   $('#cartDrawer').classList.add('open');
   $('#drawerBackdrop').classList.add('show');
+  document.body.classList.add('cart-open');
+  $('#cartClose').focus();
 }
 function closeCart() {
   $('#cartDrawer').classList.remove('open');
   $('#drawerBackdrop').classList.remove('show');
+  document.body.classList.remove('cart-open');
 }
 function modal(id, show) { $(`#${id}`).classList.toggle('show', show); }
 
@@ -134,13 +186,28 @@ $('#cartOpen').onclick = openCart;
 $('#cartClose').onclick = closeCart;
 $('#drawerBackdrop').onclick = closeCart;
 $('#checkoutOpen').onclick = () => {
-  if (!cart.length) return toast(tr('السلة فارغة', 'Cart is empty'));
+  if (!cart.length) return toast(tr('سلتك فارغة — أضف منتجاً أولاً', 'Your cart is empty — add an item first'));
   closeCart();
+  const summary = $('#orderSummary');
+  if (summary) summary.innerHTML = `<div class="order-summary-head"><b>${tr('ملخص طلبك','Your order summary')}</b><strong>${money(cart.reduce((sum,item)=>sum+item.qty*item.price,0))}</strong></div>` + cart.map(item => `<div class="order-summary-line"><span>${escapeHtml(lang==='ar'?item.nameAr:item.nameEn)} × ${item.qty} ${item.sizeLabel?`· ${escapeHtml(item.sizeLabel)}`:''}</span><b>${money(item.qty*item.price)}</b></div>`).join('');
   modal('orderModal', true);
 };
 $('#reserveOpen').onclick = () => modal('reserveModal', true);
-$('#trackOpen').onclick = () => { $('#trackResult').innerHTML = ''; modal('trackModal', true); };
-$$('[data-close]').forEach((button) => button.addEventListener('click', () => modal(button.dataset.close, false)));
+$('#trackOpen').onclick = () => {
+  modal('trackModal', true);
+  const saved = sessionStorage.getItem('bahr:lastReservation');
+  if (saved) {
+    try {
+      const booking = JSON.parse(saved);
+      $('#trackForm').classList.add('hidden');
+      lookupReservation(booking.reference_code, booking.customer_phone);
+      return;
+    } catch { sessionStorage.removeItem('bahr:lastReservation'); }
+  }
+  $('#trackForm').classList.remove('hidden');
+  $('#trackResult').innerHTML = '';
+};
+$$('[data-close]').forEach((button) => button.addEventListener('click', () => { modal(button.dataset.close, false); if (button.dataset.close === 'trackModal') { $('#trackForm').classList.remove('hidden'); $('#trackResult').innerHTML = ''; } }));
 $$('.modal').forEach((element) => element.addEventListener('click', (event) => {
   if (event.target === element) element.classList.remove('show');
 }));
@@ -179,20 +246,22 @@ $('#orderForm').onsubmit = async (event) => {
     items: cart.map((item) => ({ product_slug: `grinders-${item.id.replace('gr-', '')}`, variant_key: item.sizeKey, quantity: item.qty })),
   };
   const submit = event.submitter;
-  if (submit) submit.disabled = true;
+  if (submit) { submit.disabled = true; submit.dataset.originalText = submit.textContent; submit.textContent = tr('جاري إرسال طلبك…','Sending your order…'); }
   try {
     const result = await sendJson(payload);
     cart = [];
+    persistCart();
     renderCart();
     modal('orderModal', false);
     event.target.reset();
     $('#addressField').classList.add('hidden');
     $('#tableField').classList.add('hidden');
-    toast(tr(`وصل طلبك رقم ${result.order?.order_number ?? ''}`, `Order ${result.order?.order_number ?? ''} received`));
+    const orderNo = result.order?.order_number ?? '';
+    toast(tr(`تم استلام طلبك بنجاح · رقم ${orderNo}`, `Your order is confirmed · #${orderNo}`));
   } catch (error) {
     toast(error.message);
   } finally {
-    if (submit) submit.disabled = false;
+    if (submit) { submit.disabled = false; submit.textContent = submit.dataset.originalText || tr('إرسال الطلب','Place order'); }
   }
 };
 
@@ -214,9 +283,12 @@ $('#reservationForm').onsubmit = async (event) => {
     modal('reserveModal', false);
     event.target.reset();
     const code = result.reservation?.reference_code || '';
-    $('#trackResult').innerHTML = `<div class="track-success"><small>${tr('تم استلام طلب الحجز. احتفظ بهذا الرقم لمتابعته:', 'Reservation received. Keep this reference to track it:')}</small><strong dir="ltr">${code}</strong><button type="button" class="text-link" id="copyReservationCode">${tr('نسخ الرقم', 'Copy reference')}</button></div>`;
-    $('#copyReservationCode').onclick = async () => { try { await navigator.clipboard.writeText(code); toast(tr('تم نسخ الرقم', 'Reference copied')); } catch { toast(code); } };
+    const phone = String(form.get('phone') || '');
+    sessionStorage.setItem('bahr:lastReservation', JSON.stringify({ reference_code: code, customer_phone: phone }));
     modal('trackModal', true);
+    $('#trackForm').classList.add('hidden');
+    $('#trackResult').innerHTML = `<div class="track-success"><span class="booking-check">✓</span><small>${tr('وصلنا طلب حجزك بنجاح. ما تحتاج تحفظ رقم أو تعبيه مرة ثانية.', 'Your reservation request is in. No need to copy or re-enter anything.')}</small><strong>${tr('حجزك قيد المراجعة', 'Your booking is under review')}</strong><p>${tr('راح تگدر تتابع حالته من نفس الزر بالموقع.', 'Use the same tracking button on this device to check its status.')}</p><button type="button" class="btn btn-gold full" id="showMyReservation">${tr('عرض حالة حجزي', 'View my reservation')}</button></div>`;
+    $('#showMyReservation').onclick = () => lookupReservation(code, phone);
   } catch (error) {
     toast(error.message);
   } finally {
@@ -225,33 +297,37 @@ $('#reservationForm').onsubmit = async (event) => {
 };
 
 
+async function lookupReservation(referenceCode, phone) {
+  $('#trackForm').classList.add('hidden');
+  $('#trackResult').innerHTML = `<p class="form-note">${tr('لحظة، نجيب حالة حجزك…', 'Checking your reservation…')}</p>`;
+  try {
+    const result = await sendJson({ operation: 'lookup_reservation', reference_code: String(referenceCode || '').trim().toUpperCase(), customer_phone: phone });
+    const r = result.reservation;
+    const status = {
+      pending: tr('قيد المراجعة', 'Under review'),
+      confirmed: tr('تم قبول حجزك ✓', 'Reservation confirmed ✓'),
+      rejected: tr('نعتذر، تم رفض الحجز', 'Reservation declined'),
+      postponed: tr('تم اقتراح موعد بديل', 'A new time was suggested'),
+      completed: tr('اكتمل الحجز', 'Completed'),
+      cancelled: tr('الحجز ملغي', 'Cancelled'),
+    }[r.status] || r.status;
+    const date = r.status === 'postponed' && r.rescheduled_date ? r.rescheduled_date : r.reservation_date;
+    const time = r.status === 'postponed' && r.rescheduled_time ? String(r.rescheduled_time).slice(0,5) : String(r.reservation_time).slice(0,5);
+    $('#trackResult').innerHTML = `<div class="track-card"><span class="booking-check">✓</span><div class="track-status">${status}</div><p>${tr('موعد الحجز', 'Reservation date')}</p><strong dir="ltr">${date} · ${time}</strong><p>${tr('عدد الأشخاص', 'Guests')}: ${r.party_size}</p>${r.status === 'postponed' ? `<small>${tr('هذا الموعد البديل المقترح من الإدارة.', 'This is the alternative time suggested by our team.')}</small>` : ''}<small>${tr('رقم الحجز', 'Booking reference')}: <b dir="ltr">${r.reference_code}</b></small><button type="button" class="text-link" id="refreshMyReservation">${tr('تحديث الحالة', 'Refresh status')} ↻</button></div>`;
+    $('#refreshMyReservation').onclick = () => lookupReservation(referenceCode, phone);
+  } catch (error) {
+    $('#trackForm').classList.remove('hidden');
+    $('#trackResult').innerHTML = `<p class="track-error">${tr('ما قدرنا نجيب الحجز. تأكد من بياناتك وجرب مرة ثانية.', 'Could not find the booking. Check your details and try again.')}</p>`;
+  }
+}
+
 $('#trackForm').onsubmit = async (event) => {
   event.preventDefault();
   const form = new FormData(event.target);
   const submit = event.submitter;
   if (submit) submit.disabled = true;
-  $('#trackResult').innerHTML = `<p class="form-note">${tr('جارٍ البحث عن الحجز…', 'Looking up reservation…')}</p>`;
-  try {
-    const result = await sendJson({
-      operation: 'lookup_reservation',
-      reference_code: String(form.get('reference_code') || '').trim().toUpperCase(),
-      customer_phone: form.get('phone'),
-    });
-    const r = result.reservation;
-    const status = {
-      pending: tr('قيد المراجعة', 'Pending review'),
-      confirmed: tr('تم قبول الحجز', 'Confirmed'),
-      rejected: tr('تم رفض الحجز', 'Rejected'),
-      postponed: tr('تم تأجيل الحجز', 'Postponed'),
-      completed: tr('مكتمل', 'Completed'),
-      cancelled: tr('ملغي', 'Cancelled'),
-    }[r.status] || r.status;
-    const date = r.status === 'postponed' && r.rescheduled_date ? r.rescheduled_date : r.reservation_date;
-    const time = r.status === 'postponed' && r.rescheduled_time ? String(r.rescheduled_time).slice(0,5) : String(r.reservation_time).slice(0,5);
-    $('#trackResult').innerHTML = `<div class="track-card"><div class="track-status">${status}</div><p>${tr('موعد الحجز', 'Reservation date')}</p><strong dir="ltr">${date} · ${time}</strong><p>${tr('عدد الأشخاص', 'Guests')}: ${r.party_size}</p>${r.status === 'postponed' ? `<small>${tr('هذا هو الموعد البديل المقترح من الإدارة.', 'This is the alternative time suggested by the team.')}</small>` : ''}<small>${tr('رقم الحجز', 'Reference')}: <b dir="ltr">${r.reference_code}</b></small></div>`;
-  } catch (error) {
-    $('#trackResult').innerHTML = `<p class="track-error">${tr('لم نعثر على حجز بهذه البيانات. تأكد من الرقم المرجعي والهاتف.', 'No reservation found. Check your reference and phone number.')}</p>`;
-  } finally { if (submit) submit.disabled = false; }
+  await lookupReservation(form.get('reference_code'), form.get('phone'));
+  if (submit) submit.disabled = false;
 };
 
 $('#langBtn').onclick = () => {
@@ -270,5 +346,57 @@ $('#langBtn').onclick = () => {
 $('#menuToggle').onclick = () => $('.nav').classList.toggle('open');
 $$('.nav a').forEach((link) => link.addEventListener('click', () => $('.nav').classList.remove('open')));
 
+installBahrFlowMotion();
 load();
 renderCart();
+
+
+/* BAHR FLOW™ — the house motion language */
+function installBahrFlowMotion() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('bahr-flow-ready');
+  if (reduce) return;
+
+  const revealTargets = [
+    ...$$('.hero-copy > *'), ...$$('.hero-art'), ...$$('.story-grid > *'),
+    ...$$('.story-photo'), ...$$('.menu-heading > *'), ...$$('.menu-tools'),
+    ...$$('.reservation-content > *'), ...$$('.reservation-art'),
+    ...$$('.visit > *'), ...$$('.product-card')
+  ];
+  revealTargets.forEach((el, index) => {
+    el.classList.add('flow-reveal');
+    el.style.setProperty('--flow-delay', `${Math.min(index % 6, 5) * 75}ms`);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('flow-in');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+  revealTargets.forEach((el) => observer.observe(el));
+
+  // Soft pointer depth on desktop; disabled on touch screens.
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('pointermove', (event) => {
+      const art = $('.hero-art');
+      if (!art || window.scrollY > window.innerHeight * 0.8) return;
+      const rect = art.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      art.style.setProperty('--flow-x', `${x * 7}px`);
+      art.style.setProperty('--flow-y', `${y * 7}px`);
+    }, { passive: true });
+  }
+
+  // Newly rendered menu cards enter with the same motion language.
+  const grid = $('#productGrid');
+  if (grid) new MutationObserver(() => {
+    grid.querySelectorAll('.product-card:not(.flow-reveal)').forEach((el, i) => {
+      el.classList.add('flow-reveal');
+      el.style.setProperty('--flow-delay', `${(i % 4) * 65}ms`);
+      requestAnimationFrame(() => el.classList.add('flow-in'));
+    });
+  }).observe(grid, { childList: true });
+}
