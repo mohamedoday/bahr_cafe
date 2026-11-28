@@ -139,6 +139,7 @@ $('#checkoutOpen').onclick = () => {
   modal('orderModal', true);
 };
 $('#reserveOpen').onclick = () => modal('reserveModal', true);
+$('#trackOpen').onclick = () => { $('#trackResult').innerHTML = ''; modal('trackModal', true); };
 $$('[data-close]').forEach((button) => button.addEventListener('click', () => modal(button.dataset.close, false)));
 $$('.modal').forEach((element) => element.addEventListener('click', (event) => {
   if (event.target === element) element.classList.remove('show');
@@ -212,12 +213,45 @@ $('#reservationForm').onsubmit = async (event) => {
     });
     modal('reserveModal', false);
     event.target.reset();
-    toast(tr(`تم استلام طلب الحجز ${result.reservation?.id?.slice(0, 8) ?? ''}`, 'Reservation request received'));
+    const code = result.reservation?.reference_code || '';
+    $('#trackResult').innerHTML = `<div class="track-success"><small>${tr('تم استلام طلب الحجز. احتفظ بهذا الرقم لمتابعته:', 'Reservation received. Keep this reference to track it:')}</small><strong dir="ltr">${code}</strong><button type="button" class="text-link" id="copyReservationCode">${tr('نسخ الرقم', 'Copy reference')}</button></div>`;
+    $('#copyReservationCode').onclick = async () => { try { await navigator.clipboard.writeText(code); toast(tr('تم نسخ الرقم', 'Reference copied')); } catch { toast(code); } };
+    modal('trackModal', true);
   } catch (error) {
     toast(error.message);
   } finally {
     if (submit) submit.disabled = false;
   }
+};
+
+
+$('#trackForm').onsubmit = async (event) => {
+  event.preventDefault();
+  const form = new FormData(event.target);
+  const submit = event.submitter;
+  if (submit) submit.disabled = true;
+  $('#trackResult').innerHTML = `<p class="form-note">${tr('جارٍ البحث عن الحجز…', 'Looking up reservation…')}</p>`;
+  try {
+    const result = await sendJson({
+      operation: 'lookup_reservation',
+      reference_code: String(form.get('reference_code') || '').trim().toUpperCase(),
+      customer_phone: form.get('phone'),
+    });
+    const r = result.reservation;
+    const status = {
+      pending: tr('قيد المراجعة', 'Pending review'),
+      confirmed: tr('تم قبول الحجز', 'Confirmed'),
+      rejected: tr('تم رفض الحجز', 'Rejected'),
+      postponed: tr('تم تأجيل الحجز', 'Postponed'),
+      completed: tr('مكتمل', 'Completed'),
+      cancelled: tr('ملغي', 'Cancelled'),
+    }[r.status] || r.status;
+    const date = r.status === 'postponed' && r.rescheduled_date ? r.rescheduled_date : r.reservation_date;
+    const time = r.status === 'postponed' && r.rescheduled_time ? String(r.rescheduled_time).slice(0,5) : String(r.reservation_time).slice(0,5);
+    $('#trackResult').innerHTML = `<div class="track-card"><div class="track-status">${status}</div><p>${tr('موعد الحجز', 'Reservation date')}</p><strong dir="ltr">${date} · ${time}</strong><p>${tr('عدد الأشخاص', 'Guests')}: ${r.party_size}</p>${r.status === 'postponed' ? `<small>${tr('هذا هو الموعد البديل المقترح من الإدارة.', 'This is the alternative time suggested by the team.')}</small>` : ''}<small>${tr('رقم الحجز', 'Reference')}: <b dir="ltr">${r.reference_code}</b></small></div>`;
+  } catch (error) {
+    $('#trackResult').innerHTML = `<p class="track-error">${tr('لم نعثر على حجز بهذه البيانات. تأكد من الرقم المرجعي والهاتف.', 'No reservation found. Check your reference and phone number.')}</p>`;
+  } finally { if (submit) submit.disabled = false; }
 };
 
 $('#langBtn').onclick = () => {

@@ -31,14 +31,3 @@ supabase functions deploy public-cafe-api --project-ref xkkshdbanqcnjejxgpjn
 
 ## رابعاً: اختبار نهائي
 جرّب طلباً نقدياً وحجزاً بتاريخ مستقبلي، ثم افحص جدولي `orders` و`reservations` في Supabase. لا تستخدم الدفع الإلكتروني قبل دمج بوابة دفع حقيقية.
-
-## لوحة الإدارة BAHR CONTROL
-- المسار: `/admin`
-- بعد رفع هذه النسخة إلى GitHub ونجاح Vercel Deployment، افتح `https://bahrcafe.vercel.app/admin`.
-- شغّل `supabase/migrations/20261128_admin_dashboard_rls.sql` من Supabase SQL Editor.
-- أنشئ حساباً في Supabase Dashboard > Authentication > Users (لا تضع كلمة المرور داخل ملفات المشروع).
-- بعد إنشاء المستخدم، نفّذ عبارة OWNER BOOTSTRAP المعلّقة في نهاية ملف migration بعد استبدال `YOUR_ADMIN_EMAIL@example.com` بالبريد المطابق للحساب.
-- سجّل الدخول من `/admin`. لا توجد كلمة مرور افتراضية.
-- الصلاحيات: owner/manager لإدارة المنيو والتصنيفات؛ owner/manager/staff لمتابعة الطلبات والحجوزات.
-- رفع صور الملفات غير مفعّل في اللوحة حالياً؛ استخدم رابط صورة HTTPS مباشر في حقل الصورة.
-- لوحة الإعدادات تعرض القيم فقط؛ لا تفعّل الدفع الإلكتروني قبل إعداد بوابة دفع حقيقية.

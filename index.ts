@@ -151,6 +151,26 @@ Deno.serve(async (request: Request) => {
     return reply(201, { success: true, order });
   }
 
+  if (operation === "lookup_reservation") {
+    const reference_code = clean(body.reference_code, 16).toUpperCase();
+    const suppliedPhone = clean(body.customer_phone, 32).replace(/[^0-9]/g, "");
+    if (!/^[A-F0-9]{10}$/.test(reference_code) || suppliedPhone.length < 7 || suppliedPhone.length > 20)
+      return reply(400, { error: "Reference code and valid phone are required" });
+
+    const { data, error } = await db.from("reservations")
+      .select("reference_code,customer_phone,status,reservation_date,reservation_time,party_size,created_at,rescheduled_date,rescheduled_time")
+      .eq("reference_code", reference_code)
+      .limit(1)
+      .maybeSingle();
+
+    const storedPhone = String(data?.customer_phone || "").replace(/[^0-9]/g, "");
+    if (error || !data || storedPhone !== suppliedPhone)
+      return reply(404, { error: "Reservation not found" });
+
+    const { customer_phone: _privatePhone, ...publicReservation } = data;
+    return reply(200, { success: true, reservation: publicReservation });
+  }
+
   if (operation === "create_reservation") {
     const customerName = clean(body.customer_name, 100);
     const customerPhone = clean(body.customer_phone, 32);
@@ -189,7 +209,7 @@ Deno.serve(async (request: Request) => {
       reservation_time: reservationTime,
       party_size: partySize,
       notes: notes || null,
-    }).select("id,status,reservation_date,reservation_time,party_size").single();
+    }).select("id,reference_code,status,reservation_date,reservation_time,party_size").single();
 
     if (error || !reservation) return reply(500, { error: "Could not create reservation" });
     return reply(201, { success: true, reservation });

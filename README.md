@@ -49,5 +49,15 @@ supabase functions deploy public-cafe-api --project-ref xkkshdbanqcnjejxgpjn
 - لوحة الإدارة وتسجيل دخول الموظفين غير مشمولين بهذه النسخة؛ لم يتم ترك خادم الإدارة القديم أو ملفات JSON في مسار الإنتاج.
 - الصور تستعمل روابط CDN الموجودة في بيانات المنيو الأصلية؛ استمرار عرضها يعتمد على بقاء المصدر متاحاً.
 
-## Admin dashboard
-The BAHR CONTROL dashboard is available at `/admin`. Run `supabase/migrations/20261128_admin_dashboard_rls.sql`, create an Auth user in Supabase, then promote that user to `owner` using the commented bootstrap SQL at the end of the migration. No credentials are hard-coded. Managers/owners manage products and categories; staff/manager/owner process orders and reservations.
+## Reservation status tracking (added 2026-11-28)
+
+- New reservations receive a 10-character reference code.
+- The public site includes a reservation lookup form at the reservation section.
+- Lookup requires both the reference code and the exact phone number used at booking.
+- Public lookup returns only reservation status, requested/alternative time, party size and reference; it does not return the customer's phone or name.
+- Admins can set `pending`, `confirmed`, `rejected`, `postponed`, `completed`, or `cancelled`.
+- When postponing, the admin must enter an alternative date and time; these are shown to the customer.
+- The deployed Supabase Edge Function `public-cafe-api` is already updated to version 2. Its source is included in `supabase/functions/public-cafe-api/index.ts`.
+- Product images in `public/menu.json` are local, generated BAHR-style generic imagery. The former third-party menu image URLs have been removed. Story image is local too.
+
+To publish these frontend changes, upload the contents of this project to the GitHub repository connected to Vercel and let Vercel build the new deployment. No service-role key belongs in the browser.

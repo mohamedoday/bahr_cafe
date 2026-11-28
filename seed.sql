@@ -368,3 +368,25 @@ insert into public.site_settings(key,value,is_public) values ('acceptingReservat
 insert into public.site_settings(key,value,is_public) values ('fulfillmentTypes','["dine_in", "pickup", "delivery"]'::jsonb,true) on conflict (key) do update set value=excluded.value,is_public=true;
 insert into public.site_settings(key,value,is_public) values ('electronicPaymentEnabled','false'::jsonb,true) on conflict (key) do update set value=excluded.value,is_public=true;
 commit;
+
+-- Replace upstream menu-provider images with BAHR-owned generated local assets.
+update public.products p
+set image_url = case c.slug
+  when 'summer' then '/images/item-01.webp'
+  when 'hot' then '/images/item-03.webp'
+  when 'cold' then '/images/item-04.webp'
+  when 'gillers' then '/images/item-06.webp'
+  when 'iced-tea' then '/images/item-05.webp'
+  when 'frappe' then '/images/item-06.webp'
+  when 'cream' then '/images/item-07.webp'
+  when 'yogurt' then '/images/item-08.webp'
+  when 'smoothie' then '/images/item-10.webp'
+  when 'mojito' then '/images/item-09.webp'
+  when 'light' then '/images/item-10.webp'
+  when 'sandwich' then '/images/item-11.webp'
+  when 'pastry' then '/images/item-12.webp'
+  when 'cake' then '/images/item-13.webp'
+  else '/images/item-03.webp'
+end
+from public.categories c
+where p.category_id = c.id;
