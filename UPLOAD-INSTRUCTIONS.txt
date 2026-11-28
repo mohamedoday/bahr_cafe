@@ -16,3 +16,6 @@ Why:
 
 Extract this ZIP and replace the named files in the repository root; do not upload the ZIP itself.
 The SQL migration is only for Supabase product image_url values used by the admin/database. Run it in Supabase SQL Editor only if those database thumbnails need updating.
+
+Additional checkout fix:
+- Corrected the browser-side product slug validator: it now accepts valid IDs such as grinders-18 rather than rejecting every cart item.

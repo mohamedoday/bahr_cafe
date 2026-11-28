@@ -246,7 +246,7 @@ $('#orderForm').onsubmit = async (event) => {
     notes,
     items: cart.map((item) => { const product = products.find((p) => p.id === item.id); const sourceId = Number(product?.sourceId ?? String(item.id).replace(/^gr-/, '')); return { product_slug: `grinders-${sourceId}`, variant_key: ['s','m','l'].includes(String(item.sizeKey || '').toLowerCase()) ? String(item.sizeKey).toLowerCase() : '', quantity: item.qty }; }),
   };
-  if (!payload.items.length || payload.items.some((item) => !/^grinders-\\d+$/.test(item.product_slug) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 50)) {
+  if (!payload.items.length || payload.items.some((item) => !/^grinders-\d+$/.test(item.product_slug) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 50)) {
     toast(tr('تعذر التحقق من عناصر السلة. احذف المنتج وأضفه من جديد.', 'Cart item validation failed. Remove the item and add it again.'));
     return;
   }
