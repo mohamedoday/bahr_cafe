@@ -1,4 +1,0 @@
-project_id = "xkkshdbanqcnjejxgpjn"
-
-[functions.public-cafe-api]
-verify_jwt = false
