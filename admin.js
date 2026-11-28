@@ -2,36 +2,21 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL='https://xkkshdbanqcnjejxgpjn.supabase.co';
 const SUPABASE_KEY='sb_publishable_uFDQ2w3mrNqtUvlqPV3ZPA_ILiu6wnJ';
 const db=createClient(SUPABASE_URL,SUPABASE_KEY);
-
-const PUSH_API = 'https://xkkshdbanqcnjejxgpjn.supabase.co/functions/v1/push-api';
-
+const PUSH_API='https://xkkshdbanqcnjejxgpjn.supabase.co/functions/v1/push-api';
 async function sendPushUpdate(operation, identity, status) {
   const { data: { session } } = await db.auth.getSession();
-
-  if (!session?.access_token) {
-    throw new Error('انتهت جلسة الإدارة');
-  }
-
+  if (!session?.access_token) throw new Error('انتهت جلسة الإدارة');
   const response = await fetch(PUSH_API, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       apikey: SUPABASE_KEY,
-      Authorization: `Bearer ${session.access_token}`
+      Authorization: `Bearer ${session.access_token}`,
     },
-    body: JSON.stringify({
-      operation,
-      ...identity,
-      status
-    })
+    body: JSON.stringify({ operation, ...identity, status }),
   });
-
   const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    throw new Error(data.error || 'فشل إرسال الإشعار');
-  }
-
+  if (!response.ok) throw new Error(data.error || 'فشل إرسال الإشعار');
   return data;
 }
 
@@ -85,160 +70,78 @@ async function orders(){
  bindOrderButtons();
 }
 function bindOrderButtons(){document.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>orderDetail(b.dataset.order))}
-
-async function orderDetail(id) {
-  try {
-    const o = cache.orders.find(x => x.id === id);
-    const items = await get('order_items', '*');
-    const lines = items.filter(x => x.order_id === id);
-
-    openModal(`الطلب #${o.order_number}`, `
-      <div class="panel">
-        <b>${esc(o.customer_name)}</b>
-        <p>${esc(o.customer_phone)} · ${{dine_in:'داخل الكافيه',pickup:'استلام',delivery:'توصيل'}[o.fulfillment_type]}</p>
-        ${o.delivery_address ? `<p>${esc(o.delivery_address)}</p>` : ''}
-        ${o.notes ? `<p>ملاحظات: ${esc(o.notes)}</p>` : ''}
-        <hr>
-        ${lines.map(x => `<p>${esc(x.product_name_ar)} × ${x.quantity} <b style="float:left">${money(x.line_total)}</b></p>`).join('')}
-        <h3>الإجمالي: ${money(o.total)}</h3>
-      </div>
-      <label>حالة الطلب
-        <select id="orderStatus">
-          ${['pending','confirmed','preparing','ready','out_for_delivery','completed','cancelled'].map(s =>
-            `<option value="${s}" ${o.order_status === s ? 'selected' : ''}>${labels[s]}</option>`
-          ).join('')}
-        </select>
-      </label>
-      <div class="modal-actions">
-        <button class="primary" id="saveOrder">حفظ الحالة</button>
-      </div>
-    `);
-
-    $('#saveOrder').onclick = async () => {
-      const nextStatus = $('#orderStatus').value;
-
-      const { error } = await db.from('orders')
-        .update({
-          order_status: nextStatus,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', id);
-
-      if (error) throw error;
-
-      closeModal();
-      toast('تم تحديث الطلب');
-
-      try {
-        const result = await sendPushUpdate(
-          'send_order_status',
-          { order_number: o.order_number },
-          nextStatus
-        );
-
-        if (!result.sent) {
-          toast('تم تحديث الطلب، لكن لم يصل إشعار للزبون');
-        }
-      } catch (pushError) {
-        console.warn('Push notification failed:', pushError);
-        toast('تم تحديث الطلب، لكن تعذر إرسال الإشعار');
-      }
-
-      loadPage(page);
-    };
-  } catch (e) {
-    fail(e);
-  }
+async function orderDetail(id){
+ try {
+  const o=cache.orders.find(x=>x.id===id);
+  if(!o) throw new Error('الطلب غير موجود');
+  const items=await get('order_items','*');
+  const lines=items.filter(x=>x.order_id===id);
+  openModal(`الطلب #${o.order_number}`,`<div class="panel"><b>${esc(o.customer_name)}</b><p>${esc(o.customer_phone)} · ${{dine_in:'داخل الكافيه',pickup:'استلام',delivery:'توصيل'}[o.fulfillment_type]}</p>${o.delivery_address?`<p>${esc(o.delivery_address)}</p>`:''}${o.notes?`<p>ملاحظات: ${esc(o.notes)}</p>`:''}<hr>${lines.map(x=>`<p>${esc(x.product_name_ar)} × ${x.quantity} <b style="float:left">${money(x.line_total)}</b></p>`).join('')}<h3>الإجمالي: ${money(o.total)}</h3></div><label>حالة الطلب<select id="orderStatus">${['pending','confirmed','preparing','ready','out_for_delivery','completed','cancelled'].map(s=>`<option value="${s}" ${o.order_status===s?'selected':''}>${labels[s]}</option>`).join('')}</select></label><div class="modal-actions"><button class="primary" id="saveOrder">حفظ الحالة</button></div>`);
+  $('#saveOrder').onclick=async()=>{
+   const button=$('#saveOrder');
+   const nextStatus=$('#orderStatus').value;
+   button.disabled=true;
+   try {
+    const {error}=await db.from('orders').update({order_status:nextStatus,updated_at:new Date().toISOString()}).eq('id',id);
+    if(error) throw error;
+    closeModal();
+    toast('تم تحديث الطلب');
+    loadPage(page);
+    try {
+     const result=await sendPushUpdate('send_order_status',{order_number:o.order_number},nextStatus);
+     if(result.failed || result.expired) console.warn('BAHR order push delivery:',result);
+    } catch(pushError) {
+     console.error('BAHR order push:',pushError);
+     toast('تم تحديث الطلب، لكن تعذر إرسال الإشعار');
+    }
+   } catch(error) {
+    fail(error);
+    button.disabled=false;
+   }
+  };
+ } catch(e) { fail(e); }
 }
 async function reservations(){const rows=await get('reservations','*',{order:'reservation_date'});cache.reservations=rows;$('#pageContent').innerHTML=`<div class="toolbar"><input id="resSearch" placeholder="بحث بالاسم أو الهاتف"><select id="resFilter"><option value="">كل الحالات</option>${['pending','confirmed','rejected','postponed','completed','cancelled'].map(s=>`<option value="${s}">${labels[s]}</option>`).join('')}</select></div><div id="resRows">${reservationTable(rows)}</div>`;$('#resSearch').oninput=filterReservations;$('#resFilter').onchange=filterReservations;bindReservationButtons()}
 function filterReservations(){const q=$('#resSearch').value.toLowerCase(),s=$('#resFilter').value;const rows=cache.reservations.filter(x=>(!s||x.status===s)&&(`${x.customer_name} ${x.customer_phone}`).toLowerCase().includes(q));$('#resRows').innerHTML=reservationTable(rows);bindReservationButtons()}
-
-function bindReservationButtons() {
-  document.querySelectorAll('[data-res]').forEach(b => {
-    b.onclick = () => {
-      const x = cache.reservations.find(v => v.id === b.dataset.res);
-
-      openModal('تحديث الحجز', `
-        <div class="panel">
-          <b>${esc(x.customer_name)}</b>
-          <p>
-            ${esc(x.customer_phone)} ·
-            ${esc(x.reservation_date)} ·
-            ${String(x.reservation_time).slice(0,5)} ·
-            ${x.party_size} أشخاص
-          </p>
-          <p>رقم المتابعة:
-            <b dir="ltr">${esc(x.reference_code || '—')}</b>
-          </p>
-          ${x.notes ? `<p>${esc(x.notes)}</p>` : ''}
-        </div>
-
-        <label>الحالة
-          <select id="resStatus">
-            ${['pending','confirmed','rejected','postponed','completed','cancelled'].map(s =>
-              `<option value="${s}" ${x.status === s ? 'selected' : ''}>${labels[s]}</option>`
-            ).join('')}
-          </select>
-        </label>
-
-        <label>الموعد البديل عند التأجيل — التاريخ
-          <input id="rescheduleDate" type="date"
-            value="${esc(x.rescheduled_date || '')}">
-        </label>
-
-        <label>الموعد البديل عند التأجيل — الوقت
-          <input id="rescheduleTime" type="time"
-            value="${String(x.rescheduled_time || '').slice(0,5)}">
-        </label>
-
-        <div class="modal-actions">
-          <button class="primary" id="saveRes">حفظ</button>
-        </div>
-      `);
-
-      $('#saveRes').onclick = async () => {
-        const status = $('#resStatus').value;
-        const rescheduled_date = $('#rescheduleDate').value || null;
-        const rescheduled_time = $('#rescheduleTime').value || null;
-
-        if (status === 'postponed' && (!rescheduled_date || !rescheduled_time)) {
-          toast('حدد الموعد البديل قبل حفظ التأجيل');
-          return;
-        }
-
-        const { error } = await db.from('reservations')
-          .update({
-            status,
-            rescheduled_date: status === 'postponed' ? rescheduled_date : null,
-            rescheduled_time: status === 'postponed' ? rescheduled_time : null,
-            updated_at: new Date().toISOString()
-          })
-          .eq('id', x.id);
-
-        if (error) throw error;
-
-        closeModal();
-        toast('تم تحديث الحجز');
-
-        try {
-          const result = await sendPushUpdate(
-            'send_reservation_status',
-            { reference_code: x.reference_code },
-            status
-          );
-
-          if (!result.sent) {
-            toast('تم تحديث الحجز، لكن لم يصل إشعار للزبون');
-          }
-        } catch (pushError) {
-          console.warn('Push notification failed:', pushError);
-          toast('تم تحديث الحجز، لكن تعذر إرسال الإشعار');
-        }
-
-        loadPage(page);
-      };
-    };
-  });
+function bindReservationButtons(){
+ document.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>{
+  const x=cache.reservations.find(v=>v.id===b.dataset.res);
+  if(!x) return;
+  openModal('تحديث الحجز',`<div class="panel"><b>${esc(x.customer_name)}</b><p>${esc(x.customer_phone)} · ${esc(x.reservation_date)} · ${String(x.reservation_time).slice(0,5)} · ${x.party_size} أشخاص</p><p>رقم المتابعة: <b dir="ltr">${esc(x.reference_code||'—')}</b></p>${x.notes?`<p>${esc(x.notes)}</p>`:''}</div><label>الحالة<select id="resStatus">${['pending','confirmed','rejected','postponed','completed','cancelled'].map(s=>`<option value="${s}" ${x.status===s?'selected':''}>${labels[s]}</option>`).join('')}</select></label><label>الموعد البديل عند التأجيل — التاريخ<input id="rescheduleDate" type="date" value="${esc(x.rescheduled_date||'')}"></label><label>الموعد البديل عند التأجيل — الوقت<input id="rescheduleTime" type="time" value="${String(x.rescheduled_time||'').slice(0,5)}"></label><div class="modal-actions"><button class="primary" id="saveRes">حفظ</button></div>`);
+  $('#saveRes').onclick=async()=>{
+   const button=$('#saveRes');
+   const status=$('#resStatus').value;
+   const rescheduled_date=$('#rescheduleDate').value||null;
+   const rescheduled_time=$('#rescheduleTime').value||null;
+   if(status==='postponed'&&(!rescheduled_date||!rescheduled_time)){
+    toast('حدد الموعد البديل قبل حفظ التأجيل');
+    return;
+   }
+   button.disabled=true;
+   try {
+    const {error}=await db.from('reservations').update({
+     status,
+     rescheduled_date:status==='postponed'?rescheduled_date:null,
+     rescheduled_time:status==='postponed'?rescheduled_time:null,
+     updated_at:new Date().toISOString(),
+    }).eq('id',x.id);
+    if(error) throw error;
+    closeModal();
+    toast('تم تحديث الحجز');
+    loadPage(page);
+    try {
+     const result=await sendPushUpdate('send_reservation_status',{reference_code:x.reference_code},status);
+     if(result.failed || result.expired) console.warn('BAHR reservation push delivery:',result);
+    } catch(pushError) {
+     console.error('BAHR reservation push:',pushError);
+     toast('تم تحديث الحجز، لكن تعذر إرسال الإشعار');
+    }
+   } catch(error) {
+    fail(error);
+    button.disabled=false;
+   }
+  };
+ });
 }
 async function products(){const [p,c]=await Promise.all([get('products','*,categories(name_ar)',{order:'sort_order'}),get('categories','*',{order:'sort_order',ascending:true})]);cache.products=p;cache.categories=c;$('#pageContent').innerHTML=`<div class="toolbar"><input id="productSearch" placeholder="ابحث عن منتج"><select id="productCat"><option value="">كل التصنيفات</option>${c.map(x=>`<option value="${x.id}">${esc(x.name_ar)}</option>`).join('')}</select><button class="primary" id="addProduct">+ إضافة منتج</button></div><div id="productRows">${productTable(p)}</div>`;$('#productSearch').oninput=filterProducts;$('#productCat').onchange=filterProducts;$('#addProduct').onclick=()=>editProduct();bindProductButtons()}
 function productTable(rows){return `<div class="table-wrap"><table><thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>التوفر</th><th>مميز</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td><div class="product-cell">${x.image_url?`<img src="${esc(x.image_url)}" loading="lazy">`:'<div class="brand-mark small">B</div>'}<div><b>${esc(x.name_ar)}</b><small>${esc(x.name_en)}</small></div></div></td><td>${esc(x.categories?.name_ar||'—')}</td><td>${money(x.price)}</td><td>${x.is_available?'<span class="pill green">متاح</span>':'<span class="pill red">مخفي</span>'}</td><td>${x.is_featured?'نعم':'—'}</td><td><div class="actions"><button class="small-btn" data-edit-product="${x.id}">تعديل</button><button class="small-btn" data-toggle-product="${x.id}">${x.is_available?'إخفاء':'إظهار'}</button></div></td></tr>`).join('')}</tbody></table></div>`}
