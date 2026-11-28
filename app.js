@@ -16,19 +16,25 @@ function persistCart() {
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>\"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[char]));
 }
-let category = 'all';
+let category = null;
 let lang = 'ar';
 
 const API = 'https://xkkshdbanqcnjejxgpjn.supabase.co/functions/v1/public-cafe-api';
 const categories = [
-  ['all', 'الكل', 'All'], ['summer', 'مشروبات الصيف', 'Summer'],
-  ['hot', 'مشروبات ساخنة', 'Hot drinks'], ['cold', 'مشروبات باردة', 'Cold drinks'],
-  ['gillers', 'جيلرز', 'Gillers'], ['iced-tea', 'الشاي المثلج', 'Iced tea'],
-  ['frappe', 'فرابيه', 'Frappe'], ['cream', 'كريم', 'Cream'],
-  ['yogurt', 'الزبادي', 'Yogurt'], ['smoothie', 'سموذي', 'Smoothies'],
-  ['mojito', 'موهيتو', 'Mojito'], ['light', 'لايت', 'Light'],
-  ['sandwich', 'ساندويتش', 'Sandwiches'], ['pastry', 'معجنات', 'Pastries'],
-  ['cake', 'كيك', 'Cakes'],
+ ['summer','مشروبات الصيف','Summer drinks','انتعاش يرافق يومك'],
+ ['hot','مشروبات ساخنة','Hot drinks','دفء كل رشفة'],
+ ['cold','مشروبات باردة','Cold drinks','برودة بمزاج مختلف'],
+ ['gillers','جيلرز','Gillers','خلطات بحر الخاصة'],
+ ['iced-tea','الشاي المثلج','Iced tea','شاي بلمسة منعشة'],
+ ['frappe','فرابيه','Frappe','قوام غني ومذاق ناعم'],
+ ['cream','كريم','Cream','اختيارات كريمية'],
+ ['yogurt','الزبادي','Yogurt','مزيج خفيف ومنعش'],
+ ['smoothie','سموذي','Smoothies','فاكهة بطابع حيوي'],
+ ['mojito','موهيتو','Mojito','انتعاش بطبقات'],
+ ['light','لايت','Light','خيارات أخف'],
+ ['sandwich','ساندويتش','Sandwiches','لقمة على مزاجك'],
+ ['pastry','معجنات','Pastries','مخبوزات مختارة'],
+ ['cake','كيك','Cakes','حلاوة اللحظة'],
 ];
 
 const tr = (ar, en) => lang === 'ar' ? ar : en;
@@ -59,32 +65,56 @@ async function load() {
 }
 
 function renderCategories() {
-  const element = $('#categories');
-  element.innerHTML = `
-    <label class="category-picker">
-      <span>${tr('التصنيف', 'CATEGORY')}</span>
-      <select id="categorySelect" aria-label="${tr('اختر تصنيف المنتجات', 'Choose a product category')}">
-        ${categories.map(([id, ar, en]) => `<option value="${id}" ${id === category ? 'selected' : ''}>${tr(ar, en)}</option>`).join('')}
-      </select>
-    </label>`;
-  element.querySelector('#categorySelect').addEventListener('change', (event) => {
-    category = event.target.value;
-    renderProducts();
-  });
+ const element = $('#categories');
+ const available = categories.filter(([id]) => products.some(p => p.active !== false && p.category === id));
+ element.innerHTML = available.map(([id, ar, en, tagline], index) => {
+  const count = products.filter(p => p.active !== false && p.category === id).length;
+  return `<button class="category-launch" type="button" data-open-category="${id}" style="--category-order:${index}">
+   <span class="category-launch-index">${String(index+1).padStart(2,'0')}</span><span class="category-launch-orbit"></span>
+   <span class="category-launch-copy"><small>BAHR COLLECTION</small><strong>${tr(ar,en)}</strong><em>${tr(tagline,en)}</em></span>
+   <span class="category-launch-meta"><b>${String(count).padStart(2,'0')}</b><small>${tr('اختيار','ITEMS')}</small></span><span class="category-launch-arrow">↗</span>
+  </button>`;
+ }).join('');
+ $('#menuStatus').textContent = tr('اختار التصنيف اللي يناسبك حتى تشوف طلباته.','Choose a collection to explore its items.');
+}
+function openCategory(id) {
+ const selected = categories.find(([key]) => key === id);
+ if (!selected) return;
+ category = id;
+ const index = categories.findIndex(([key]) => key === id) + 1;
+ $('#categoryStageIndex').textContent = String(index).padStart(2,'0')+' / '+String(categories.length).padStart(2,'0');
+ $('#categoryStageTitle').textContent = tr(selected[1],selected[2]);
+ $('#categoryStageDescription').textContent = tr(selected[3],selected[2]);
+ $('#categoryStage').classList.add('is-open');
+ $('#categoryStage').setAttribute('aria-hidden','false');
+ document.body.classList.add('category-stage-open');
+ $('#searchInput').value = '';
+ renderProducts();
+ $('#categoryClose').focus();
+}
+function closeCategory() {
+ $('#categoryStage').classList.remove('is-open');
+ $('#categoryStage').setAttribute('aria-hidden','true');
+ document.body.classList.remove('category-stage-open');
+ category = null;
+ $('#searchInput').value = '';
+ $('#productGrid').innerHTML = '';
 }
 
 function renderProducts() {
+  if (!category || !$('#categoryStage').classList.contains('is-open')) return;
   const query = $('#searchInput').value.trim().toLowerCase();
   const list = products.filter((product) => {
-    const matchesCategory = category === 'all' || product.category === category;
+    const matchesCategory = product.category === category;
     const matchesQuery = !query || product.nameAr.toLowerCase().includes(query) || product.nameEn.toLowerCase().includes(query);
     return product.active !== false && matchesCategory && matchesQuery;
   });
 
-  $('#menuStatus').textContent = tr(`${list.length} منتج`, `${list.length} items`);
+  $('#stageMenuStatus').textContent = tr(`${list.length} منتج`, `${list.length} items`);
+  $('#categoryStageCount').textContent = tr(`${list.length} اختيار متاح`, `${list.length} ITEMS`);
   $('#productGrid').innerHTML = list.map((product) => `
     <article class="product-card" data-product-card="${escapeHtml(product.id)}">
-      <div class="product-image">${product.imageUrl ? `<img loading="lazy" decoding="async" src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.nameAr)}" onerror="this.onerror=null;this.src='/item-01.webp';this.classList.add('image-fallback')">` : ''}</div>
+      <div class="product-image">${product.imageUrl ? `<img loading="lazy" decoding="async" src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.nameAr)}" onerror="this.onerror=null;this.src='/images/item-01.webp';this.classList.add('image-fallback')">` : ''}</div>
       <div class="product-info">
         <div class="product-category">${escapeHtml(lang === 'ar' ? product.categoryAr : product.categoryEn)}</div>
         <h3>${escapeHtml(lang === 'ar' ? product.nameAr : product.nameEn)}</h3>
@@ -147,6 +177,9 @@ function changeQty(key, amount) {
 
 // Delegated handlers survive every menu/cart re-render and avoid duplicate listeners.
 document.addEventListener('click', (event) => {
+  const categoryButton = event.target.closest('[data-open-category]');
+  if (categoryButton) { openCategory(categoryButton.dataset.openCategory); return; }
+  if (event.target.closest('#categoryClose,[data-category-close]')) { closeCategory(); return; }
   const add = event.target.closest('[data-add]');
   if (add) { addToCart(add.dataset.add); return; }
   const action = event.target.closest('[data-cart-action]');
@@ -194,6 +227,8 @@ $('#checkoutOpen').onclick = () => {
   modal('orderModal', true);
 };
 $('#reserveOpen').onclick = () => modal('reserveModal', true);
+$('#reserveTop').onclick = () => modal('reserveModal', true);
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && $('#categoryStage').classList.contains('is-open')) closeCategory(); });
 $('#trackOpen').onclick = () => {
   modal('trackModal', true);
   const saved = sessionStorage.getItem('bahr:lastReservation');
@@ -246,7 +281,7 @@ $('#orderForm').onsubmit = async (event) => {
     notes,
     items: cart.map((item) => { const product = products.find((p) => p.id === item.id); const sourceId = Number(product?.sourceId ?? String(item.id).replace(/^gr-/, '')); return { product_slug: `grinders-${sourceId}`, variant_key: ['s','m','l'].includes(String(item.sizeKey || '').toLowerCase()) ? String(item.sizeKey).toLowerCase() : '', quantity: item.qty }; }),
   };
-  if (!payload.items.length || payload.items.some((item) => !/^grinders-\d+$/.test(item.product_slug) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 50)) {
+  if (!payload.items.length || payload.items.some((item) => !/^grinders-\\d+$/.test(item.product_slug) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 50)) {
     toast(tr('تعذر التحقق من عناصر السلة. احذف المنتج وأضفه من جديد.', 'Cart item validation failed. Remove the item and add it again.'));
     return;
   }
@@ -344,6 +379,13 @@ $('#langBtn').onclick = () => {
   $$('[data-ar][data-en]').forEach((element) => { element.innerHTML = element.dataset[lang]; });
   $('#searchInput').placeholder = tr('ابحث عن مشروب أو طبق...', 'Search drinks or food...');
   renderCategories();
+  if (category) {
+    const selected = categories.find(([key]) => key === category);
+    if (selected) {
+      $('#categoryStageTitle').textContent = tr(selected[1], selected[2]);
+      $('#categoryStageDescription').textContent = tr(selected[3], selected[2]);
+    }
+  }
   renderProducts();
   renderCart();
 };
