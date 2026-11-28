@@ -135,3 +135,24 @@ body.cart-open{overflow:hidden}
  .stage-product-grid .product-image{height:135px}.stage-product-grid .product-info{padding:12px 10px}
 }
 @media(prefers-reduced-motion:reduce){.category-launch,.category-stage-panel,.category-stage-backdrop{animation:none!important;transition:none!important}.category-stage-panel{transform:none}}
+
+/* BAHR live order + reservation tracking */
+.tracking-modal-card{max-width:540px}
+.tracking-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0 18px;padding:5px;background:#171813;border:1px solid var(--line)}
+.tracking-tab{border:1px solid transparent;background:transparent;color:#aaa391;padding:12px 10px;font:inherit;font-size:11px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tracking-tab.active{background:var(--gold);color:#171813;border-color:var(--gold)}
+.tracking-notify{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;padding:13px;border:1px solid rgba(201,173,120,.2);background:rgba(201,173,120,.055);font-size:10px;line-height:1.8;color:#bdb5a5}
+.tracking-notify .text-link{flex:0 0 auto;color:var(--gold);font-size:10px}
+.tracking-form{display:grid;gap:14px}
+.tracking-form label{display:grid;gap:7px;color:#c9c1b2;font-size:10px}
+.tracking-form input{width:100%;min-height:45px;padding:10px 12px;border:1px solid #514b3e;background:#171813;color:var(--cream);font:12px var(--font);outline:none}
+.tracking-form input:focus{border-color:var(--gold)}
+.track-result.hidden{display:none}
+.track-card{border:1px solid rgba(201,173,120,.3);background:linear-gradient(145deg,#1d1e18,#13140f);padding:22px;animation:trackReveal .45s ease both}
+.track-card .track-status{font-size:22px;color:var(--gold);margin:10px 0 16px}
+.track-card p{font-size:11px;color:#aaa391;margin:10px 0 5px}
+.track-card>strong{display:block;font-size:17px;color:#eee7d9}
+.track-card>small{display:block;margin-top:12px;color:#9e9789;font-size:10px}
+.track-card .text-link{margin-top:18px;color:var(--gold)}
+@keyframes trackReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.tracking-notify{align-items:flex-start;flex-direction:column}.tracking-notify .text-link{padding:0}}
