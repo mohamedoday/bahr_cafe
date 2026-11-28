@@ -1,0 +1,18 @@
+BAHR repository patch
+
+Replace these files at the ROOT of https://github.com/mohamedoday/bahr_cafe:
+- menu.json
+- app.js
+- style.css
+- vercel.json
+- 20261128_bahr_product_photography.sql
+
+Why:
+- The live menu currently requests /images/products/gr-XX.webp.
+- The GitHub repository stores those same product images at /gr-XX.webp.
+- This patch maps all 115 products to their actual root-level image files.
+- The category rail becomes one compact dropdown selector.
+- Vercel outputDirectory is changed to "." because index.html, JS, CSS and images are at repository root.
+
+Extract this ZIP and replace the named files in the repository root; do not upload the ZIP itself.
+The SQL migration is only for Supabase product image_url values used by the admin/database. Run it in Supabase SQL Editor only if those database thumbnails need updating.

@@ -87,3 +87,21 @@ body.cart-open{overflow:hidden}
 
 /* BAHR compact category rail */
 @media(max-width:900px){.menu-tools{display:flex;flex-direction:column;align-items:stretch;gap:14px}.category-list{width:100%}.search-box{width:100%}.search-box input{width:100%}}
+
+
+/* BAHR: compact category selector */
+.menu-tools{align-items:center;flex-wrap:wrap}
+.category-list{display:block;flex:0 1 280px;max-width:280px;min-width:0;overflow:visible;padding:0}
+.category-picker{display:flex;align-items:center;gap:12px;width:100%;min-width:0}
+.category-picker>span{flex:0 0 auto;color:var(--gold);font-size:9px;letter-spacing:1px}
+.category-picker select{width:100%;min-width:0;max-width:240px;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:0;background:#191a16;color:var(--cream);outline:none;font-size:11px;cursor:pointer}
+.category-picker select:focus{border-color:var(--gold)}
+.category-picker select option{background:#191a16;color:var(--cream)}
+.product-image img{background:#24241e}
+@media(max-width:680px){
+  .menu-tools{align-items:stretch;gap:18px;margin-top:36px}
+  .category-list{flex:1 1 100%;max-width:none}
+  .category-picker select{max-width:none}
+  .search-box{width:100%}
+  .search-box input{width:100%}
+}

@@ -60,15 +60,16 @@ async function load() {
 
 function renderCategories() {
   const element = $('#categories');
-  element.innerHTML = categories.map(([id, ar, en]) =>
-    `<button class="category-btn ${id === category ? 'active' : ''}" data-cat="${id}">${tr(ar, en)}</button>`
-  ).join('');
-  element.querySelectorAll('button').forEach((button) => {
-    button.addEventListener('click', () => {
-      category = button.dataset.cat;
-      renderCategories();
-      renderProducts();
-    });
+  element.innerHTML = `
+    <label class="category-picker">
+      <span>${tr('التصنيف', 'CATEGORY')}</span>
+      <select id="categorySelect" aria-label="${tr('اختر تصنيف المنتجات', 'Choose a product category')}">
+        ${categories.map(([id, ar, en]) => `<option value="${id}" ${id === category ? 'selected' : ''}>${tr(ar, en)}</option>`).join('')}
+      </select>
+    </label>`;
+  element.querySelector('#categorySelect').addEventListener('change', (event) => {
+    category = event.target.value;
+    renderProducts();
   });
 }
 
@@ -83,7 +84,7 @@ function renderProducts() {
   $('#menuStatus').textContent = tr(`${list.length} منتج`, `${list.length} items`);
   $('#productGrid').innerHTML = list.map((product) => `
     <article class="product-card" data-product-card="${escapeHtml(product.id)}">
-      <div class="product-image">${product.imageUrl ? `<img loading="lazy" decoding="async" src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.nameAr)}" onerror="this.onerror=null;this.src='/images/item-01.webp';this.classList.add('image-fallback')">` : ''}</div>
+      <div class="product-image">${product.imageUrl ? `<img loading="lazy" decoding="async" src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.nameAr)}" onerror="this.onerror=null;this.src='/item-01.webp';this.classList.add('image-fallback')">` : ''}</div>
       <div class="product-info">
         <div class="product-category">${escapeHtml(lang === 'ar' ? product.categoryAr : product.categoryEn)}</div>
         <h3>${escapeHtml(lang === 'ar' ? product.nameAr : product.nameEn)}</h3>
