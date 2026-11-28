@@ -1,0 +1,69 @@
+/* BAHR Web Push integration — add immediately after the existing `const db = ...` line. */
+const PUSH_API = 'https://xkkshdbanqcnjejxgpjn.supabase.co/functions/v1/push-api';
+async function sendPushUpdate(operation, identity, status) {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session?.access_token) throw new Error('انتهت جلسة الإدارة');
+
+  const response = await fetch(PUSH_API, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${session.access_token}`,
+    },
+    body: JSON.stringify({ operation, ...identity, status }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || 'فشل إرسال الإشعار');
+  return data;
+}
+
+/* In orderDetail(), replace the existing $('#saveOrder').onclick assignment with this block. */
+$('#saveOrder').onclick = async () => {
+  const nextStatus = $('#orderStatus').value;
+  const { error } = await db.from('orders')
+    .update({ order_status: nextStatus, updated_at: new Date().toISOString() })
+    .eq('id', id);
+  if (error) throw error;
+
+  // A push failure must never undo or block the saved order status.
+  try {
+    await sendPushUpdate('send_order_status', { order_number: o.order_number }, nextStatus);
+  } catch (pushError) {
+    console.error('BAHR order push:', pushError);
+    toast('تم تحديث الطلب، لكن تعذر إرسال الإشعار');
+  }
+  closeModal();
+  toast('تم تحديث الطلب');
+  loadPage(page);
+};
+
+/* In bindReservationButtons(), replace the existing $('#saveRes').onclick assignment with this block. */
+$('#saveRes').onclick = async () => {
+  const status = $('#resStatus').value;
+  const rescheduled_date = $('#rescheduleDate').value || null;
+  const rescheduled_time = $('#rescheduleTime').value || null;
+  if (status === 'postponed' && (!rescheduled_date || !rescheduled_time)) {
+    toast('حدد الموعد البديل قبل حفظ التأجيل');
+    return;
+  }
+
+  const { error } = await db.from('reservations').update({
+    status,
+    rescheduled_date: status === 'postponed' ? rescheduled_date : null,
+    rescheduled_time: status === 'postponed' ? rescheduled_time : null,
+    updated_at: new Date().toISOString(),
+  }).eq('id', x.id);
+  if (error) throw error;
+
+  // A push failure must never undo or block the saved reservation status.
+  try {
+    await sendPushUpdate('send_reservation_status', { reference_code: x.reference_code }, status);
+  } catch (pushError) {
+    console.error('BAHR reservation push:', pushError);
+    toast('تم تحديث الحجز، لكن تعذر إرسال الإشعار');
+  }
+  closeModal();
+  toast('تم تحديث الحجز');
+  loadPage(page);
+};
