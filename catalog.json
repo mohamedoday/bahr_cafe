@@ -1,0 +1,812 @@
+{
+  "generated_assets": 52,
+  "products": 115,
+  "source": "Original AI-generated food photography; no logos, brands, people, or third-party café imagery.",
+  "products_map": [
+    {
+      "id": "gr-15",
+      "nameAr": "لاتيه بالموز",
+      "nameEn": "Banana Latte",
+      "imageUrl": "/images/products/gr-15.webp",
+      "sourceAsset": "a01"
+    },
+    {
+      "id": "gr-16",
+      "nameAr": "ماتشا بحليب الفراولة",
+      "nameEn": "Strawberry Milk Matcha",
+      "imageUrl": "/images/products/gr-16.webp",
+      "sourceAsset": "a02"
+    },
+    {
+      "id": "gr-17",
+      "nameAr": "جيلر المانجو والفراولة",
+      "nameEn": "Mango Strawberry Giller",
+      "imageUrl": "/images/products/gr-17.webp",
+      "sourceAsset": "a03"
+    },
+    {
+      "id": "gr-18",
+      "nameAr": "سنجل اسبريسو",
+      "nameEn": "Single Espresso",
+      "imageUrl": "/images/products/gr-18.webp",
+      "sourceAsset": "a04"
+    },
+    {
+      "id": "gr-19",
+      "nameAr": "دبل اسبريسو",
+      "nameEn": "Double Espresso",
+      "imageUrl": "/images/products/gr-19.webp",
+      "sourceAsset": "a05"
+    },
+    {
+      "id": "gr-20",
+      "nameAr": "ريستريتو",
+      "nameEn": "Ristretto",
+      "imageUrl": "/images/products/gr-20.webp",
+      "sourceAsset": "a06"
+    },
+    {
+      "id": "gr-21",
+      "nameAr": "امريكانو",
+      "nameEn": "Americano",
+      "imageUrl": "/images/products/gr-21.webp",
+      "sourceAsset": "a04"
+    },
+    {
+      "id": "gr-22",
+      "nameAr": "لاتيه",
+      "nameEn": "Latte",
+      "imageUrl": "/images/products/gr-22.webp",
+      "sourceAsset": "a05"
+    },
+    {
+      "id": "gr-23",
+      "nameAr": "شاي لاتيه",
+      "nameEn": "Chai Latte",
+      "imageUrl": "/images/products/gr-23.webp",
+      "sourceAsset": "a08"
+    },
+    {
+      "id": "gr-24",
+      "nameAr": "كابتشينو",
+      "nameEn": "Cappuccino",
+      "imageUrl": "/images/products/gr-24.webp",
+      "sourceAsset": "a06"
+    },
+    {
+      "id": "gr-25",
+      "nameAr": "فلات وايت",
+      "nameEn": "Flat White",
+      "imageUrl": "/images/products/gr-25.webp",
+      "sourceAsset": "a07"
+    },
+    {
+      "id": "gr-26",
+      "nameAr": "دبل شوت ساخن",
+      "nameEn": "Hot Double Shot",
+      "imageUrl": "/images/products/gr-26.webp",
+      "sourceAsset": "b05"
+    },
+    {
+      "id": "gr-27",
+      "nameAr": "موكا",
+      "nameEn": "Mocha",
+      "imageUrl": "/images/products/gr-27.webp",
+      "sourceAsset": "b10"
+    },
+    {
+      "id": "gr-28",
+      "nameAr": "موكا بالشوكولا البيضاء",
+      "nameEn": "White Chocolate Mocha",
+      "imageUrl": "/images/products/gr-28.webp",
+      "sourceAsset": "b18"
+    },
+    {
+      "id": "gr-29",
+      "nameAr": "توفي لاتيه",
+      "nameEn": "Toffee Latte",
+      "imageUrl": "/images/products/gr-29.webp",
+      "sourceAsset": "a01"
+    },
+    {
+      "id": "gr-30",
+      "nameAr": "كراميل مكياتو",
+      "nameEn": "Caramel Macchiato",
+      "imageUrl": "/images/products/gr-30.webp",
+      "sourceAsset": "b03"
+    },
+    {
+      "id": "gr-31",
+      "nameAr": "سبانش لاتيه",
+      "nameEn": "Spanish Latte",
+      "imageUrl": "/images/products/gr-31.webp",
+      "sourceAsset": "a08"
+    },
+    {
+      "id": "gr-32",
+      "nameAr": "دبل موكا مكياتو",
+      "nameEn": "Double Mocha Macchiato",
+      "imageUrl": "/images/products/gr-32.webp",
+      "sourceAsset": "a13"
+    },
+    {
+      "id": "gr-33",
+      "nameAr": "لاتيه بالفستق الحلبي",
+      "nameEn": "Pistachio Latte",
+      "imageUrl": "/images/products/gr-33.webp",
+      "sourceAsset": "a13"
+    },
+    {
+      "id": "gr-34",
+      "nameAr": "لاتيه بالقرفة",
+      "nameEn": "Cinnamon Latte",
+      "imageUrl": "/images/products/gr-34.webp",
+      "sourceAsset": "a09"
+    },
+    {
+      "id": "gr-35",
+      "nameAr": "لاتيه بحلاوة البسكويت",
+      "nameEn": "Biscuit Halawa Latte",
+      "imageUrl": "/images/products/gr-35.webp",
+      "sourceAsset": "a10"
+    },
+    {
+      "id": "gr-36",
+      "nameAr": "شوكولا ساخنة",
+      "nameEn": "Hot Chocolate",
+      "imageUrl": "/images/products/gr-36.webp",
+      "sourceAsset": "b06"
+    },
+    {
+      "id": "gr-37",
+      "nameAr": "شاي",
+      "nameEn": "Tea",
+      "imageUrl": "/images/products/gr-37.webp",
+      "sourceAsset": "b04"
+    },
+    {
+      "id": "gr-38",
+      "nameAr": "شاي لاتيه مثلج",
+      "nameEn": "Iced Chai Latte",
+      "imageUrl": "/images/products/gr-38.webp",
+      "sourceAsset": "a02"
+    },
+    {
+      "id": "gr-39",
+      "nameAr": "امريكانو مثلج",
+      "nameEn": "Iced Americano",
+      "imageUrl": "/images/products/gr-39.webp",
+      "sourceAsset": "a03"
+    },
+    {
+      "id": "gr-40",
+      "nameAr": "لاتيه مثلج",
+      "nameEn": "Iced Latte",
+      "imageUrl": "/images/products/gr-40.webp",
+      "sourceAsset": "a10"
+    },
+    {
+      "id": "gr-41",
+      "nameAr": "موكا مثلجة",
+      "nameEn": "Iced Mocha",
+      "imageUrl": "/images/products/gr-41.webp",
+      "sourceAsset": "b06"
+    },
+    {
+      "id": "gr-42",
+      "nameAr": "موكا مثلجة بالشوكولا البيضاء",
+      "nameEn": "Iced White Chocolate Mocha",
+      "imageUrl": "/images/products/gr-42.webp",
+      "sourceAsset": "b07"
+    },
+    {
+      "id": "gr-43",
+      "nameAr": "دبل شوت مثلج",
+      "nameEn": "Iced Double Shot",
+      "imageUrl": "/images/products/gr-43.webp",
+      "sourceAsset": "b01"
+    },
+    {
+      "id": "gr-44",
+      "nameAr": "توفي لاتيه مثلج",
+      "nameEn": "Iced Toffee Latte",
+      "imageUrl": "/images/products/gr-44.webp",
+      "sourceAsset": "b02"
+    },
+    {
+      "id": "gr-45",
+      "nameAr": "كراميل مكياتو مثلج",
+      "nameEn": "Iced Caramel Macchiato",
+      "imageUrl": "/images/products/gr-45.webp",
+      "sourceAsset": "b05"
+    },
+    {
+      "id": "gr-46",
+      "nameAr": "دبل موكا مكياتو مثلج",
+      "nameEn": "Iced Double Mocha Macchiato",
+      "imageUrl": "/images/products/gr-46.webp",
+      "sourceAsset": "c05"
+    },
+    {
+      "id": "gr-47",
+      "nameAr": "سبانش لاتيه مثلج",
+      "nameEn": "Iced Spanish Latte",
+      "imageUrl": "/images/products/gr-47.webp",
+      "sourceAsset": "b08"
+    },
+    {
+      "id": "gr-48",
+      "nameAr": "لاتيه مثلج بحلاوة البسكويت",
+      "nameEn": "Iced Biscuit Halawa Latte",
+      "imageUrl": "/images/products/gr-48.webp",
+      "sourceAsset": "b09"
+    },
+    {
+      "id": "gr-49",
+      "nameAr": "لاتيه مثلج بالفستق الحلبي",
+      "nameEn": "Iced Pistachio Latte",
+      "imageUrl": "/images/products/gr-49.webp",
+      "sourceAsset": "a13"
+    },
+    {
+      "id": "gr-50",
+      "nameAr": "شوكولا مثلجة",
+      "nameEn": "Iced Chocolate",
+      "imageUrl": "/images/products/gr-50.webp",
+      "sourceAsset": "b10"
+    },
+    {
+      "id": "gr-51",
+      "nameAr": "ماتشا لاتيه مثلج",
+      "nameEn": "Iced Matcha Latte",
+      "imageUrl": "/images/products/gr-51.webp",
+      "sourceAsset": "a02"
+    },
+    {
+      "id": "gr-52",
+      "nameAr": "قهوة معتقة",
+      "nameEn": "Aged Coffee",
+      "imageUrl": "/images/products/gr-52.webp",
+      "sourceAsset": "c01"
+    },
+    {
+      "id": "gr-53",
+      "nameAr": "التوت مع الليمون",
+      "nameEn": "Berry Lemon",
+      "imageUrl": "/images/products/gr-53.webp",
+      "sourceAsset": "a03"
+    },
+    {
+      "id": "gr-54",
+      "nameAr": "باشن فروت مع البرتقال",
+      "nameEn": "Passion Fruit Orange",
+      "imageUrl": "/images/products/gr-54.webp",
+      "sourceAsset": "b09"
+    },
+    {
+      "id": "gr-55",
+      "nameAr": "الرمان مع الفراولة",
+      "nameEn": "Pomegranate Strawberry",
+      "imageUrl": "/images/products/gr-55.webp",
+      "sourceAsset": "b08"
+    },
+    {
+      "id": "gr-56",
+      "nameAr": "شاي الخوخ المثلج",
+      "nameEn": "Iced Peach Tea",
+      "imageUrl": "/images/products/gr-56.webp",
+      "sourceAsset": "a10"
+    },
+    {
+      "id": "gr-57",
+      "nameAr": "شاي التوت المثلج",
+      "nameEn": "Iced Berry Tea",
+      "imageUrl": "/images/products/gr-57.webp",
+      "sourceAsset": "b08"
+    },
+    {
+      "id": "gr-58",
+      "nameAr": "شاي المانجو المثلج",
+      "nameEn": "Iced Mango Tea",
+      "imageUrl": "/images/products/gr-58.webp",
+      "sourceAsset": "c06"
+    },
+    {
+      "id": "gr-59",
+      "nameAr": "فرابيه بالقهوة",
+      "nameEn": "Coffee Frappe",
+      "imageUrl": "/images/products/gr-59.webp",
+      "sourceAsset": "a13"
+    },
+    {
+      "id": "gr-60",
+      "nameAr": "فرابيه قهوة بالكراميل",
+      "nameEn": "Caramel Coffee Frappe",
+      "imageUrl": "/images/products/gr-60.webp",
+      "sourceAsset": "b06"
+    },
+    {
+      "id": "gr-61",
+      "nameAr": "فرابيه موكا",
+      "nameEn": "Mocha Frappe",
+      "imageUrl": "/images/products/gr-61.webp",
+      "sourceAsset": "b07"
+    },
+    {
+      "id": "gr-62",
+      "nameAr": "فرابيه موكا بيضاء",
+      "nameEn": "White Mocha Frappe",
+      "imageUrl": "/images/products/gr-62.webp",
+      "sourceAsset": "b03"
+    },
+    {
+      "id": "gr-63",
+      "nameAr": "فرابيه موكا رقائق الشوكولا",
+      "nameEn": "Chocolate Chip Mocha Frappe",
+      "imageUrl": "/images/products/gr-63.webp",
+      "sourceAsset": "c03"
+    },
+    {
+      "id": "gr-64",
+      "nameAr": "مخفوق كريمة الفانيلا",
+      "nameEn": "Vanilla Cream Shake",
+      "imageUrl": "/images/products/gr-64.webp",
+      "sourceAsset": "b03"
+    },
+    {
+      "id": "gr-65",
+      "nameAr": "مخفوق كريمة الكراميل",
+      "nameEn": "Caramel Cream Shake",
+      "imageUrl": "/images/products/gr-65.webp",
+      "sourceAsset": "b07"
+    },
+    {
+      "id": "gr-66",
+      "nameAr": "مخفوق كريمة الشوكولا",
+      "nameEn": "Chocolate Cream Shake",
+      "imageUrl": "/images/products/gr-66.webp",
+      "sourceAsset": "c03"
+    },
+    {
+      "id": "gr-67",
+      "nameAr": "مخفوق كريمة الرقائق الشوكولا",
+      "nameEn": "Chocolate Chip Cream Shake",
+      "imageUrl": "/images/products/gr-67.webp",
+      "sourceAsset": "c07"
+    },
+    {
+      "id": "gr-68",
+      "nameAr": "مخفوق كريمة الشوكولا البيضاء",
+      "nameEn": "White Chocolate Cream Shake",
+      "imageUrl": "/images/products/gr-68.webp",
+      "sourceAsset": "b02"
+    },
+    {
+      "id": "gr-69",
+      "nameAr": "مخفوق كريمة الفراولة",
+      "nameEn": "Strawberry Cream Shake",
+      "imageUrl": "/images/products/gr-69.webp",
+      "sourceAsset": "a13"
+    },
+    {
+      "id": "gr-70",
+      "nameAr": "مخفوق كريمة التوت الازرق",
+      "nameEn": "Blueberry Cream Shake",
+      "imageUrl": "/images/products/gr-70.webp",
+      "sourceAsset": "b06"
+    },
+    {
+      "id": "gr-71",
+      "nameAr": "مخفوق كريمة الفستق الحلبي",
+      "nameEn": "Pistachio Cream Shake",
+      "imageUrl": "/images/products/gr-71.webp",
+      "sourceAsset": "c08"
+    },
+    {
+      "id": "gr-72",
+      "nameAr": "زبادي الفراولة مع المانجو",
+      "nameEn": "Strawberry Mango Yogurt",
+      "imageUrl": "/images/products/gr-72.webp",
+      "sourceAsset": "a12"
+    },
+    {
+      "id": "gr-73",
+      "nameAr": "زبادي الفراولة مع الموز",
+      "nameEn": "Strawberry Banana Yogurt",
+      "imageUrl": "/images/products/gr-73.webp",
+      "sourceAsset": "b09"
+    },
+    {
+      "id": "gr-74",
+      "nameAr": "زبادي التوت",
+      "nameEn": "Berry Yogurt",
+      "imageUrl": "/images/products/gr-74.webp",
+      "sourceAsset": "b16"
+    },
+    {
+      "id": "gr-75",
+      "nameAr": "زبادي الخوخ",
+      "nameEn": "Peach Yogurt",
+      "imageUrl": "/images/products/gr-75.webp",
+      "sourceAsset": "c08"
+    },
+    {
+      "id": "gr-76",
+      "nameAr": "سموذي الخوخ والبابايا",
+      "nameEn": "Peach Papaya Smoothie",
+      "imageUrl": "/images/products/gr-76.webp",
+      "sourceAsset": "a12"
+    },
+    {
+      "id": "gr-77",
+      "nameAr": "سموذي الكرز وفاكهة التنين",
+      "nameEn": "Cherry Dragon Fruit Smoothie",
+      "imageUrl": "/images/products/gr-77.webp",
+      "sourceAsset": "c08"
+    },
+    {
+      "id": "gr-78",
+      "nameAr": "سموذي مدغشقر",
+      "nameEn": "Madagascar Smoothie",
+      "imageUrl": "/images/products/gr-78.webp",
+      "sourceAsset": "b09"
+    },
+    {
+      "id": "gr-79",
+      "nameAr": "موهيتو الليمون والنعناع",
+      "nameEn": "Lemon Mint Mojito",
+      "imageUrl": "/images/products/gr-79.webp",
+      "sourceAsset": "a11"
+    },
+    {
+      "id": "gr-80",
+      "nameAr": "موهيتو الفراولة والليمون",
+      "nameEn": "Strawberry Lemon Mojito",
+      "imageUrl": "/images/products/gr-80.webp",
+      "sourceAsset": "c09"
+    },
+    {
+      "id": "gr-81",
+      "nameAr": "موهيتو الخوخ والليمون",
+      "nameEn": "Peach Lemon Mojito",
+      "imageUrl": "/images/products/gr-81.webp",
+      "sourceAsset": "b08"
+    },
+    {
+      "id": "gr-82",
+      "nameAr": "موهيتو العلكة",
+      "nameEn": "Bubblegum Mojito",
+      "imageUrl": "/images/products/gr-82.webp",
+      "sourceAsset": "a10"
+    },
+    {
+      "id": "gr-83",
+      "nameAr": "ليمون و برتقال",
+      "nameEn": "Lemon Orange",
+      "imageUrl": "/images/products/gr-83.webp",
+      "sourceAsset": "b08"
+    },
+    {
+      "id": "gr-84",
+      "nameAr": "برتقال",
+      "nameEn": "Orange Juice",
+      "imageUrl": "/images/products/gr-84.webp",
+      "sourceAsset": "c06"
+    },
+    {
+      "id": "gr-85",
+      "nameAr": "كراميل فرابيه خالي من السكر",
+      "nameEn": "Sugar Free Caramel Frappe",
+      "imageUrl": "/images/products/gr-85.webp",
+      "sourceAsset": "b08"
+    },
+    {
+      "id": "gr-86",
+      "nameAr": "فانيلا فرابيه خالي من السكر",
+      "nameEn": "Sugar Free Vanilla Frappe",
+      "imageUrl": "/images/products/gr-86.webp",
+      "sourceAsset": "b09"
+    },
+    {
+      "id": "gr-87",
+      "nameAr": "بندق فرابيه خالي من السكر",
+      "nameEn": "Sugar Free Hazelnut Frappe",
+      "imageUrl": "/images/products/gr-87.webp",
+      "sourceAsset": "c06"
+    },
+    {
+      "id": "gr-88",
+      "nameAr": "كراميل كريم خالي من السكر",
+      "nameEn": "Sugar Free Caramel Cream",
+      "imageUrl": "/images/products/gr-88.webp",
+      "sourceAsset": "a11"
+    },
+    {
+      "id": "gr-89",
+      "nameAr": "فانيلا كريم خالي من السكر",
+      "nameEn": "Sugar Free Vanilla Cream",
+      "imageUrl": "/images/products/gr-89.webp",
+      "sourceAsset": "b03"
+    },
+    {
+      "id": "gr-90",
+      "nameAr": "بندق كريم خالي من السكر",
+      "nameEn": "Sugar Free Hazelnut Cream",
+      "imageUrl": "/images/products/gr-90.webp",
+      "sourceAsset": "c03"
+    },
+    {
+      "id": "gr-91",
+      "nameAr": "كراميل لاتيه خالي من السكر",
+      "nameEn": "Sugar Free Caramel Latte",
+      "imageUrl": "/images/products/gr-91.webp",
+      "sourceAsset": "a01"
+    },
+    {
+      "id": "gr-92",
+      "nameAr": "فانيلا لاتيه خالي من السكر",
+      "nameEn": "Sugar Free Vanilla Latte",
+      "imageUrl": "/images/products/gr-92.webp",
+      "sourceAsset": "b01"
+    },
+    {
+      "id": "gr-93",
+      "nameAr": "بندق لاتيه خالي من السكر",
+      "nameEn": "Sugar Free Hazelnut Latte",
+      "imageUrl": "/images/products/gr-93.webp",
+      "sourceAsset": "c01"
+    },
+    {
+      "id": "gr-94",
+      "nameAr": "لاتيه كراميل خالي من السكر مثلج",
+      "nameEn": "Iced Sugar Free Caramel Latte",
+      "imageUrl": "/images/products/gr-94.webp",
+      "sourceAsset": "a01"
+    },
+    {
+      "id": "gr-95",
+      "nameAr": "لاتيه فانيلا خالي من السكر مثلج",
+      "nameEn": "Iced Sugar Free Vanilla Latte",
+      "imageUrl": "/images/products/gr-95.webp",
+      "sourceAsset": "b01"
+    },
+    {
+      "id": "gr-96",
+      "nameAr": "لاتيه بندق خالي من السكر مثلج",
+      "nameEn": "Iced Sugar Free Hazelnut Latte",
+      "imageUrl": "/images/products/gr-96.webp",
+      "sourceAsset": "c01"
+    },
+    {
+      "id": "gr-97",
+      "nameAr": "روست بيف",
+      "nameEn": "Roast Beef",
+      "imageUrl": "/images/products/gr-97.webp",
+      "sourceAsset": "a14"
+    },
+    {
+      "id": "gr-98",
+      "nameAr": "تركي اند تشيز خبز اسمر",
+      "nameEn": "Turkey & Cheese Brown Bread",
+      "imageUrl": "/images/products/gr-98.webp",
+      "sourceAsset": "c10"
+    },
+    {
+      "id": "gr-99",
+      "nameAr": "تركي اند تشيز خبز ابيض",
+      "nameEn": "Turkey & Cheese White Bread",
+      "imageUrl": "/images/products/gr-99.webp",
+      "sourceAsset": "c16"
+    },
+    {
+      "id": "gr-100",
+      "nameAr": "حلومي تشيباتا",
+      "nameEn": "Halloumi Ciabatta",
+      "imageUrl": "/images/products/gr-100.webp",
+      "sourceAsset": "a14"
+    },
+    {
+      "id": "gr-101",
+      "nameAr": "بيتزا فوكاشيا",
+      "nameEn": "Focaccia Pizza",
+      "imageUrl": "/images/products/gr-101.webp",
+      "sourceAsset": "c10"
+    },
+    {
+      "id": "gr-102",
+      "nameAr": "باباروني بايغل",
+      "nameEn": "Pepperoni Bagel",
+      "imageUrl": "/images/products/gr-102.webp",
+      "sourceAsset": "c16"
+    },
+    {
+      "id": "gr-103",
+      "nameAr": "تركي اند تشيز لوف سندوتش",
+      "nameEn": "Turkey & Cheese Loaf Sandwich",
+      "imageUrl": "/images/products/gr-103.webp",
+      "sourceAsset": "c10"
+    },
+    {
+      "id": "gr-104",
+      "nameAr": "سوبريم كاسترد",
+      "nameEn": "Custard Supreme",
+      "imageUrl": "/images/products/gr-104.webp",
+      "sourceAsset": "a15"
+    },
+    {
+      "id": "gr-105",
+      "nameAr": "سوبريم بيسكوف",
+      "nameEn": "Biscoff Supreme",
+      "imageUrl": "/images/products/gr-105.webp",
+      "sourceAsset": "b12"
+    },
+    {
+      "id": "gr-106",
+      "nameAr": "دونات بالشوكولا",
+      "nameEn": "Chocolate Donut",
+      "imageUrl": "/images/products/gr-106.webp",
+      "sourceAsset": "a15"
+    },
+    {
+      "id": "gr-107",
+      "nameAr": "دونات بالفستق الحلبي",
+      "nameEn": "Pistachio Donut",
+      "imageUrl": "/images/products/gr-107.webp",
+      "sourceAsset": "b13"
+    },
+    {
+      "id": "gr-108",
+      "nameAr": "شوكليت دانش",
+      "nameEn": "Chocolate Danish",
+      "imageUrl": "/images/products/gr-108.webp",
+      "sourceAsset": "b12"
+    },
+    {
+      "id": "gr-109",
+      "nameAr": "دونات بالكاسترد",
+      "nameEn": "Custard Donut",
+      "imageUrl": "/images/products/gr-109.webp",
+      "sourceAsset": "a15"
+    },
+    {
+      "id": "gr-110",
+      "nameAr": "جوكلت كوكيز",
+      "nameEn": "Chocolate Cookies",
+      "imageUrl": "/images/products/gr-110.webp",
+      "sourceAsset": "b15"
+    },
+    {
+      "id": "gr-111",
+      "nameAr": "تشيز كروسان",
+      "nameEn": "Cheese Croissant",
+      "imageUrl": "/images/products/gr-111.webp",
+      "sourceAsset": "b12"
+    },
+    {
+      "id": "gr-112",
+      "nameAr": "تشوكلت كروسان",
+      "nameEn": "Chocolate Croissant",
+      "imageUrl": "/images/products/gr-112.webp",
+      "sourceAsset": "b13"
+    },
+    {
+      "id": "gr-113",
+      "nameAr": "سينامون رول",
+      "nameEn": "Cinnamon Roll",
+      "imageUrl": "/images/products/gr-113.webp",
+      "sourceAsset": "b13"
+    },
+    {
+      "id": "gr-114",
+      "nameAr": "خوخ دانش",
+      "nameEn": "Peach Danish",
+      "imageUrl": "/images/products/gr-114.webp",
+      "sourceAsset": "c11"
+    },
+    {
+      "id": "gr-115",
+      "nameAr": "مارغريتا ميني بيتزا",
+      "nameEn": "Margherita Mini Pizza",
+      "imageUrl": "/images/products/gr-115.webp",
+      "sourceAsset": "c10"
+    },
+    {
+      "id": "gr-116",
+      "nameAr": "ببروني ميني بيتزا",
+      "nameEn": "Pepperoni Mini Pizza",
+      "imageUrl": "/images/products/gr-116.webp",
+      "sourceAsset": "c16"
+    },
+    {
+      "id": "gr-117",
+      "nameAr": "اكلير كلاسك",
+      "nameEn": "Classic Eclair",
+      "imageUrl": "/images/products/gr-117.webp",
+      "sourceAsset": "b14"
+    },
+    {
+      "id": "gr-118",
+      "nameAr": "براوني",
+      "nameEn": "Brownie",
+      "imageUrl": "/images/products/gr-118.webp",
+      "sourceAsset": "b10"
+    },
+    {
+      "id": "gr-119",
+      "nameAr": "إنجليش كيك",
+      "nameEn": "English Cake",
+      "imageUrl": "/images/products/gr-119.webp",
+      "sourceAsset": "a16"
+    },
+    {
+      "id": "gr-120",
+      "nameAr": "بلوبيري جيزكيك",
+      "nameEn": "Blueberry Cheesecake",
+      "imageUrl": "/images/products/gr-120.webp",
+      "sourceAsset": "a16"
+    },
+    {
+      "id": "gr-121",
+      "nameAr": "والنات كاروت كيك",
+      "nameEn": "Walnut Carrot Cake",
+      "imageUrl": "/images/products/gr-121.webp",
+      "sourceAsset": "b10"
+    },
+    {
+      "id": "gr-122",
+      "nameAr": "تشوكلت تشيز كيك",
+      "nameEn": "Chocolate Cheesecake",
+      "imageUrl": "/images/products/gr-122.webp",
+      "sourceAsset": "b11"
+    },
+    {
+      "id": "gr-123",
+      "nameAr": "بوب كيك",
+      "nameEn": "Pop Cake",
+      "imageUrl": "/images/products/gr-123.webp",
+      "sourceAsset": "b11"
+    },
+    {
+      "id": "gr-124",
+      "nameAr": "سان سيباستيان",
+      "nameEn": "San Sebastian",
+      "imageUrl": "/images/products/gr-124.webp",
+      "sourceAsset": "c12"
+    },
+    {
+      "id": "gr-125",
+      "nameAr": "جيرمن كيك",
+      "nameEn": "German Cake",
+      "imageUrl": "/images/products/gr-125.webp",
+      "sourceAsset": "b18"
+    },
+    {
+      "id": "gr-126",
+      "nameAr": "كيك البستاشيو بالحليب",
+      "nameEn": "Pistachio Milk Cake",
+      "imageUrl": "/images/products/gr-126.webp",
+      "sourceAsset": "a15"
+    },
+    {
+      "id": "gr-127",
+      "nameAr": "كراميل ميلك كيك",
+      "nameEn": "Caramel Milk Cake",
+      "imageUrl": "/images/products/gr-127.webp",
+      "sourceAsset": "b20"
+    },
+    {
+      "id": "gr-128",
+      "nameAr": "مافن بالشوكولا",
+      "nameEn": "Chocolate Muffin",
+      "imageUrl": "/images/products/gr-128.webp",
+      "sourceAsset": "b18"
+    },
+    {
+      "id": "gr-129",
+      "nameAr": "مافن بالتوت الازرق",
+      "nameEn": "Blueberry Muffin",
+      "imageUrl": "/images/products/gr-129.webp",
+      "sourceAsset": "a16"
+    }
+  ]
+}

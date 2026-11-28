@@ -25,8 +25,10 @@
         "price": 7100
       }
     ],
-    "imageUrl": "/images/item-01.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-15.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a01"
   },
   {
     "id": "gr-16",
@@ -54,8 +56,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-02.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-16.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a02"
   },
   {
     "id": "gr-17",
@@ -83,8 +87,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-16.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-17.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a03"
   },
   {
     "id": "gr-18",
@@ -96,8 +102,10 @@
     "nameEn": "Single Espresso",
     "price": 3000,
     "sizes": [],
-    "imageUrl": "/images/item-15.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-18.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a04"
   },
   {
     "id": "gr-19",
@@ -109,8 +117,10 @@
     "nameEn": "Double Espresso",
     "price": 4000,
     "sizes": [],
-    "imageUrl": "/images/item-03.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-19.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a05"
   },
   {
     "id": "gr-20",
@@ -122,8 +132,10 @@
     "nameEn": "Ristretto",
     "price": 4000,
     "sizes": [],
-    "imageUrl": "/images/item-15.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-20.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a06"
   },
   {
     "id": "gr-21",
@@ -151,8 +163,10 @@
         "price": 6000
       }
     ],
-    "imageUrl": "/images/item-03.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-21.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a04"
   },
   {
     "id": "gr-22",
@@ -180,8 +194,10 @@
         "price": 6000
       }
     ],
-    "imageUrl": "/images/item-15.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-22.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a05"
   },
   {
     "id": "gr-23",
@@ -209,8 +225,10 @@
         "price": 6000
       }
     ],
-    "imageUrl": "/images/item-03.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-23.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a08"
   },
   {
     "id": "gr-24",
@@ -238,8 +256,10 @@
         "price": 6000
       }
     ],
-    "imageUrl": "/images/item-15.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-24.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a06"
   },
   {
     "id": "gr-25",
@@ -251,8 +271,10 @@
     "nameEn": "Flat White",
     "price": 4500,
     "sizes": [],
-    "imageUrl": "/images/item-03.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-25.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a07"
   },
   {
     "id": "gr-26",
@@ -280,8 +302,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-15.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-26.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b05"
   },
   {
     "id": "gr-27",
@@ -309,8 +333,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-03.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-27.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b10"
   },
   {
     "id": "gr-28",
@@ -338,8 +364,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-15.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-28.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b18"
   },
   {
     "id": "gr-29",
@@ -367,8 +395,10 @@
         "price": 7250
       }
     ],
-    "imageUrl": "/images/item-03.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-29.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a01"
   },
   {
     "id": "gr-30",
@@ -396,8 +426,10 @@
         "price": 7250
       }
     ],
-    "imageUrl": "/images/item-15.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-30.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b03"
   },
   {
     "id": "gr-31",
@@ -425,8 +457,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-03.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-31.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a08"
   },
   {
     "id": "gr-32",
@@ -454,8 +488,10 @@
         "price": 7250
       }
     ],
-    "imageUrl": "/images/item-15.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-32.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a13"
   },
   {
     "id": "gr-33",
@@ -483,8 +519,10 @@
         "price": 7250
       }
     ],
-    "imageUrl": "/images/item-03.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-33.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a13"
   },
   {
     "id": "gr-34",
@@ -512,8 +550,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-15.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-34.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a09"
   },
   {
     "id": "gr-35",
@@ -541,8 +581,10 @@
         "price": 7250
       }
     ],
-    "imageUrl": "/images/item-03.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-35.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a10"
   },
   {
     "id": "gr-36",
@@ -570,8 +612,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-15.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-36.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b06"
   },
   {
     "id": "gr-37",
@@ -583,8 +627,10 @@
     "nameEn": "Tea",
     "price": 2000,
     "sizes": [],
-    "imageUrl": "/images/item-03.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-37.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b04"
   },
   {
     "id": "gr-38",
@@ -612,8 +658,10 @@
         "price": 6000
       }
     ],
-    "imageUrl": "/images/item-16.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-38.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a02"
   },
   {
     "id": "gr-39",
@@ -641,8 +689,10 @@
         "price": 6000
       }
     ],
-    "imageUrl": "/images/item-04.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-39.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a03"
   },
   {
     "id": "gr-40",
@@ -670,8 +720,10 @@
         "price": 6000
       }
     ],
-    "imageUrl": "/images/item-16.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-40.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a10"
   },
   {
     "id": "gr-41",
@@ -699,8 +751,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-04.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-41.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b06"
   },
   {
     "id": "gr-42",
@@ -728,8 +782,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-16.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-42.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b07"
   },
   {
     "id": "gr-43",
@@ -757,8 +813,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-04.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-43.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b01"
   },
   {
     "id": "gr-44",
@@ -786,8 +844,10 @@
         "price": 7250
       }
     ],
-    "imageUrl": "/images/item-16.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-44.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b02"
   },
   {
     "id": "gr-45",
@@ -815,8 +875,10 @@
         "price": 7250
       }
     ],
-    "imageUrl": "/images/item-04.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-45.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b05"
   },
   {
     "id": "gr-46",
@@ -844,8 +906,10 @@
         "price": 7250
       }
     ],
-    "imageUrl": "/images/item-16.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-46.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c05"
   },
   {
     "id": "gr-47",
@@ -873,8 +937,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-04.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-47.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b08"
   },
   {
     "id": "gr-48",
@@ -902,8 +968,10 @@
         "price": 7250
       }
     ],
-    "imageUrl": "/images/item-16.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-48.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b09"
   },
   {
     "id": "gr-49",
@@ -931,8 +999,10 @@
         "price": 7250
       }
     ],
-    "imageUrl": "/images/item-04.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-49.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a13"
   },
   {
     "id": "gr-50",
@@ -960,8 +1030,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-16.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-50.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b10"
   },
   {
     "id": "gr-51",
@@ -989,8 +1061,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-04.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-51.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a02"
   },
   {
     "id": "gr-52",
@@ -1018,8 +1092,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-16.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-52.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c01"
   },
   {
     "id": "gr-53",
@@ -1047,8 +1123,10 @@
         "price": 6500
       }
     ],
-    "imageUrl": "/images/item-08.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-53.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a03"
   },
   {
     "id": "gr-54",
@@ -1076,8 +1154,10 @@
         "price": 6500
       }
     ],
-    "imageUrl": "/images/item-05.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-54.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b09"
   },
   {
     "id": "gr-55",
@@ -1105,8 +1185,10 @@
         "price": 6500
       }
     ],
-    "imageUrl": "/images/item-08.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-55.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b08"
   },
   {
     "id": "gr-56",
@@ -1134,8 +1216,10 @@
         "price": 6500
       }
     ],
-    "imageUrl": "/images/item-05.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-56.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a10"
   },
   {
     "id": "gr-57",
@@ -1163,8 +1247,10 @@
         "price": 6500
       }
     ],
-    "imageUrl": "/images/item-05.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-57.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b08"
   },
   {
     "id": "gr-58",
@@ -1192,8 +1278,10 @@
         "price": 6500
       }
     ],
-    "imageUrl": "/images/item-05.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-58.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c06"
   },
   {
     "id": "gr-59",
@@ -1221,8 +1309,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-06.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-59.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a13"
   },
   {
     "id": "gr-60",
@@ -1250,8 +1340,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-07.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-60.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b06"
   },
   {
     "id": "gr-61",
@@ -1279,8 +1371,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-06.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-61.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b07"
   },
   {
     "id": "gr-62",
@@ -1308,8 +1402,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-07.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-62.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b03"
   },
   {
     "id": "gr-63",
@@ -1337,8 +1433,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-06.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-63.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c03"
   },
   {
     "id": "gr-64",
@@ -1366,8 +1464,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-13.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-64.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b03"
   },
   {
     "id": "gr-65",
@@ -1395,8 +1495,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-07.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-65.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b07"
   },
   {
     "id": "gr-66",
@@ -1424,8 +1526,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-13.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-66.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c03"
   },
   {
     "id": "gr-67",
@@ -1453,8 +1557,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-07.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-67.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c07"
   },
   {
     "id": "gr-68",
@@ -1482,8 +1588,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-13.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-68.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b02"
   },
   {
     "id": "gr-69",
@@ -1511,8 +1619,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-07.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-69.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a13"
   },
   {
     "id": "gr-70",
@@ -1540,8 +1650,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-13.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-70.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b06"
   },
   {
     "id": "gr-71",
@@ -1569,8 +1681,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-07.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-71.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c08"
   },
   {
     "id": "gr-72",
@@ -1598,8 +1712,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-08.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-72.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a12"
   },
   {
     "id": "gr-73",
@@ -1627,8 +1743,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-08.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-73.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b09"
   },
   {
     "id": "gr-74",
@@ -1656,8 +1774,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-08.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-74.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b16"
   },
   {
     "id": "gr-75",
@@ -1685,8 +1805,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-08.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-75.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c08"
   },
   {
     "id": "gr-76",
@@ -1714,8 +1836,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-76.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a12"
   },
   {
     "id": "gr-77",
@@ -1743,8 +1867,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-08.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-77.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c08"
   },
   {
     "id": "gr-78",
@@ -1772,8 +1898,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-78.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b09"
   },
   {
     "id": "gr-79",
@@ -1801,8 +1929,10 @@
         "price": 6500
       }
     ],
-    "imageUrl": "/images/item-09.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-79.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a11"
   },
   {
     "id": "gr-80",
@@ -1830,8 +1960,10 @@
         "price": 6500
       }
     ],
-    "imageUrl": "/images/item-09.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-80.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c09"
   },
   {
     "id": "gr-81",
@@ -1859,8 +1991,10 @@
         "price": 6500
       }
     ],
-    "imageUrl": "/images/item-09.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-81.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b08"
   },
   {
     "id": "gr-82",
@@ -1888,8 +2022,10 @@
         "price": 6500
       }
     ],
-    "imageUrl": "/images/item-09.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-82.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a10"
   },
   {
     "id": "gr-83",
@@ -1901,8 +2037,10 @@
     "nameEn": "Lemon Orange",
     "price": 5000,
     "sizes": [],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-83.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b08"
   },
   {
     "id": "gr-84",
@@ -1914,8 +2052,10 @@
     "nameEn": "Orange Juice",
     "price": 5000,
     "sizes": [],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-84.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c06"
   },
   {
     "id": "gr-85",
@@ -1943,8 +2083,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-85.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b08"
   },
   {
     "id": "gr-86",
@@ -1972,8 +2114,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-86.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b09"
   },
   {
     "id": "gr-87",
@@ -2001,8 +2145,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-87.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c06"
   },
   {
     "id": "gr-88",
@@ -2030,8 +2176,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-88.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a11"
   },
   {
     "id": "gr-89",
@@ -2059,8 +2207,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-89.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b03"
   },
   {
     "id": "gr-90",
@@ -2088,8 +2238,10 @@
         "price": 7500
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-90.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c03"
   },
   {
     "id": "gr-91",
@@ -2117,8 +2269,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-91.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a01"
   },
   {
     "id": "gr-92",
@@ -2146,8 +2300,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-92.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b01"
   },
   {
     "id": "gr-93",
@@ -2175,8 +2331,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-93.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c01"
   },
   {
     "id": "gr-94",
@@ -2204,8 +2362,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-94.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a01"
   },
   {
     "id": "gr-95",
@@ -2233,8 +2393,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-95.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b01"
   },
   {
     "id": "gr-96",
@@ -2262,8 +2424,10 @@
         "price": 7000
       }
     ],
-    "imageUrl": "/images/item-10.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-96.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c01"
   },
   {
     "id": "gr-97",
@@ -2275,8 +2439,10 @@
     "nameEn": "Roast Beef",
     "price": 5000,
     "sizes": [],
-    "imageUrl": "/images/item-11.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-97.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a14"
   },
   {
     "id": "gr-98",
@@ -2288,8 +2454,10 @@
     "nameEn": "Turkey & Cheese Brown Bread",
     "price": 5000,
     "sizes": [],
-    "imageUrl": "/images/item-11.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-98.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c10"
   },
   {
     "id": "gr-99",
@@ -2301,8 +2469,10 @@
     "nameEn": "Turkey & Cheese White Bread",
     "price": 5000,
     "sizes": [],
-    "imageUrl": "/images/item-11.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-99.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c16"
   },
   {
     "id": "gr-100",
@@ -2314,8 +2484,10 @@
     "nameEn": "Halloumi Ciabatta",
     "price": 4500,
     "sizes": [],
-    "imageUrl": "/images/item-11.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-100.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a14"
   },
   {
     "id": "gr-101",
@@ -2327,8 +2499,10 @@
     "nameEn": "Focaccia Pizza",
     "price": 5000,
     "sizes": [],
-    "imageUrl": "/images/item-11.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-101.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c10"
   },
   {
     "id": "gr-102",
@@ -2340,8 +2514,10 @@
     "nameEn": "Pepperoni Bagel",
     "price": 4500,
     "sizes": [],
-    "imageUrl": "/images/item-11.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-102.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c16"
   },
   {
     "id": "gr-103",
@@ -2353,8 +2529,10 @@
     "nameEn": "Turkey & Cheese Loaf Sandwich",
     "price": 4500,
     "sizes": [],
-    "imageUrl": "/images/item-11.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-103.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c10"
   },
   {
     "id": "gr-104",
@@ -2366,8 +2544,10 @@
     "nameEn": "Custard Supreme",
     "price": 4000,
     "sizes": [],
-    "imageUrl": "/images/item-12.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-104.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a15"
   },
   {
     "id": "gr-105",
@@ -2379,8 +2559,10 @@
     "nameEn": "Biscoff Supreme",
     "price": 4000,
     "sizes": [],
-    "imageUrl": "/images/item-12.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-105.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b12"
   },
   {
     "id": "gr-106",
@@ -2392,8 +2574,10 @@
     "nameEn": "Chocolate Donut",
     "price": 3000,
     "sizes": [],
-    "imageUrl": "/images/item-13.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-106.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a15"
   },
   {
     "id": "gr-107",
@@ -2405,8 +2589,10 @@
     "nameEn": "Pistachio Donut",
     "price": 3000,
     "sizes": [],
-    "imageUrl": "/images/item-13.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-107.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b13"
   },
   {
     "id": "gr-108",
@@ -2418,8 +2604,10 @@
     "nameEn": "Chocolate Danish",
     "price": 4000,
     "sizes": [],
-    "imageUrl": "/images/item-12.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-108.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b12"
   },
   {
     "id": "gr-109",
@@ -2431,8 +2619,10 @@
     "nameEn": "Custard Donut",
     "price": 3000,
     "sizes": [],
-    "imageUrl": "/images/item-13.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-109.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a15"
   },
   {
     "id": "gr-110",
@@ -2444,8 +2634,10 @@
     "nameEn": "Chocolate Cookies",
     "price": 2000,
     "sizes": [],
-    "imageUrl": "/images/item-13.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-110.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b15"
   },
   {
     "id": "gr-111",
@@ -2457,8 +2649,10 @@
     "nameEn": "Cheese Croissant",
     "price": 3000,
     "sizes": [],
-    "imageUrl": "/images/item-12.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-111.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b12"
   },
   {
     "id": "gr-112",
@@ -2470,8 +2664,10 @@
     "nameEn": "Chocolate Croissant",
     "price": 3000,
     "sizes": [],
-    "imageUrl": "/images/item-12.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-112.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b13"
   },
   {
     "id": "gr-113",
@@ -2483,8 +2679,10 @@
     "nameEn": "Cinnamon Roll",
     "price": 3500,
     "sizes": [],
-    "imageUrl": "/images/item-12.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-113.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b13"
   },
   {
     "id": "gr-114",
@@ -2496,8 +2694,10 @@
     "nameEn": "Peach Danish",
     "price": 4000,
     "sizes": [],
-    "imageUrl": "/images/item-12.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-114.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c11"
   },
   {
     "id": "gr-115",
@@ -2509,8 +2709,10 @@
     "nameEn": "Margherita Mini Pizza",
     "price": 2500,
     "sizes": [],
-    "imageUrl": "/images/item-11.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-115.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c10"
   },
   {
     "id": "gr-116",
@@ -2522,8 +2724,10 @@
     "nameEn": "Pepperoni Mini Pizza",
     "price": 2500,
     "sizes": [],
-    "imageUrl": "/images/item-11.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-116.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c16"
   },
   {
     "id": "gr-117",
@@ -2535,8 +2739,10 @@
     "nameEn": "Classic Eclair",
     "price": 3500,
     "sizes": [],
-    "imageUrl": "/images/item-13.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-117.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b14"
   },
   {
     "id": "gr-118",
@@ -2548,8 +2754,10 @@
     "nameEn": "Brownie",
     "price": 5000,
     "sizes": [],
-    "imageUrl": "/images/item-13.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-118.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b10"
   },
   {
     "id": "gr-119",
@@ -2561,8 +2769,10 @@
     "nameEn": "English Cake",
     "price": 2000,
     "sizes": [],
-    "imageUrl": "/images/item-14.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-119.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a16"
   },
   {
     "id": "gr-120",
@@ -2574,8 +2784,10 @@
     "nameEn": "Blueberry Cheesecake",
     "price": 5000,
     "sizes": [],
-    "imageUrl": "/images/item-14.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-120.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a16"
   },
   {
     "id": "gr-121",
@@ -2587,8 +2799,10 @@
     "nameEn": "Walnut Carrot Cake",
     "price": 4000,
     "sizes": [],
-    "imageUrl": "/images/item-14.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-121.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b10"
   },
   {
     "id": "gr-122",
@@ -2600,8 +2814,10 @@
     "nameEn": "Chocolate Cheesecake",
     "price": 5000,
     "sizes": [],
-    "imageUrl": "/images/item-13.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-122.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b11"
   },
   {
     "id": "gr-123",
@@ -2613,8 +2829,10 @@
     "nameEn": "Pop Cake",
     "price": 2000,
     "sizes": [],
-    "imageUrl": "/images/item-14.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-123.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b11"
   },
   {
     "id": "gr-124",
@@ -2626,8 +2844,10 @@
     "nameEn": "San Sebastian",
     "price": 5000,
     "sizes": [],
-    "imageUrl": "/images/item-14.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-124.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "c12"
   },
   {
     "id": "gr-125",
@@ -2639,8 +2859,10 @@
     "nameEn": "German Cake",
     "price": 4000,
     "sizes": [],
-    "imageUrl": "/images/item-14.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-125.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b18"
   },
   {
     "id": "gr-126",
@@ -2652,8 +2874,10 @@
     "nameEn": "Pistachio Milk Cake",
     "price": 4000,
     "sizes": [],
-    "imageUrl": "/images/item-14.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-126.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a15"
   },
   {
     "id": "gr-127",
@@ -2665,8 +2889,10 @@
     "nameEn": "Caramel Milk Cake",
     "price": 4000,
     "sizes": [],
-    "imageUrl": "/images/item-14.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-127.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b20"
   },
   {
     "id": "gr-128",
@@ -2678,8 +2904,10 @@
     "nameEn": "Chocolate Muffin",
     "price": 3000,
     "sizes": [],
-    "imageUrl": "/images/item-13.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-128.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "b18"
   },
   {
     "id": "gr-129",
@@ -2691,7 +2919,9 @@
     "nameEn": "Blueberry Muffin",
     "price": 3000,
     "sizes": [],
-    "imageUrl": "/images/item-14.webp",
-    "active": true
+    "imageUrl": "/images/products/gr-129.webp",
+    "active": true,
+    "imageSource": "original-ai-generated",
+    "imageAsset": "a16"
   }
 ]
