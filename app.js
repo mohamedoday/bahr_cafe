@@ -247,6 +247,9 @@ function addToCart(id) {
   const selectedSize = product.sizes?.find((size) => size.key === selectedKey);
   if (product.sizes?.length && !selectedSize) return toast(tr('اختار حجم المنتج أولاً', 'Choose a size first'));
   const key = `${id}:${selectedKey || 'default'}`;
+  const productCard = $(`[data-product-card="${CSS.escape(id)}"]`);
+  const sourceImage = productCard?.querySelector('.product-image img') || $('#detailContent img');
+  animateProductToCart(sourceImage, product.imageUrl || sourceImage?.currentSrc || sourceImage?.src || '');
   const existing = cart.find((item) => item.key === key);
   if (existing) existing.qty = Math.min(50, existing.qty + 1);
   else cart.push({
@@ -256,10 +259,62 @@ function addToCart(id) {
   });
   persistCart();
   renderCart();
-  const card = $(`[data-product-card="${CSS.escape(id)}"]`);
+  const card = productCard;
   card?.classList.remove('cart-added');
   requestAnimationFrame(() => card?.classList.add('cart-added'));
   toast(tr('انضاف للسلة ✓', 'Added to your cart ✓'));
+}
+
+function animateProductToCart(sourceImage, imageUrl = '') {
+  const target = $('#cartOpen');
+  if (!target || !sourceImage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    target?.classList.remove('cart-arrival');
+    if (target) requestAnimationFrame(() => target.classList.add('cart-arrival'));
+    return;
+  }
+
+  const from = sourceImage.getBoundingClientRect();
+  const to = target.getBoundingClientRect();
+  if (!from.width || !from.height || !to.width || !to.height) return;
+
+  const flyer = document.createElement('div');
+  flyer.className = 'bahr-cart-flight';
+  const image = document.createElement('img');
+  image.src = imageUrl || sourceImage.currentSrc || sourceImage.src;
+  image.alt = '';
+  flyer.appendChild(image);
+  Object.assign(flyer.style, {
+    position: 'fixed', left: `${from.left}px`, top: `${from.top}px`,
+    width: `${Math.min(from.width, 180)}px`, height: `${Math.min(from.height, 180)}px`,
+    zIndex: '2147483000', pointerEvents: 'none', borderRadius: '18px',
+    overflow: 'hidden', boxShadow: '0 18px 55px rgba(0,0,0,.38)',
+    border: '1px solid rgba(214,177,112,.72)', transformOrigin: 'center center'
+  });
+  Object.assign(image.style, { width: '100%', height: '100%', objectFit: 'cover', display: 'block' });
+  document.body.appendChild(flyer);
+
+  const startX = from.left + from.width / 2;
+  const startY = from.top + from.height / 2;
+  const endX = to.left + to.width / 2;
+  const endY = to.top + to.height / 2;
+  const dx = endX - startX;
+  const dy = endY - startY;
+  const scale = Math.max(.12, Math.min(.25, Math.min(to.width, to.height) / Math.max(from.width, from.height)));
+
+  const animation = flyer.animate([
+    { transform: 'translate3d(0,0,0) scale(1) rotate(0deg)', opacity: 1, filter: 'brightness(1)' },
+    { transform: `translate3d(${dx * .42}px,${dy * .18 - 70}px,0) scale(.72) rotate(-8deg)`, opacity: 1, filter: 'brightness(1.25)' , offset: .38 },
+    { transform: `translate3d(${dx}px,${dy}px,0) scale(${scale}) rotate(12deg)`, opacity: .18, filter: 'brightness(1.8)' }
+  ], { duration: 720, easing: 'cubic-bezier(.16,.82,.22,1)', fill: 'forwards' });
+
+  animation.onfinish = () => {
+    flyer.remove();
+    target.classList.remove('cart-arrival');
+    void target.offsetWidth;
+    target.classList.add('cart-arrival');
+    window.setTimeout(() => target.classList.remove('cart-arrival'), 650);
+  };
+  animation.oncancel = () => flyer.remove();
 }
 
 function renderCart() {
@@ -548,6 +603,27 @@ $('#langBtn').onclick = () => {
 
 $('#menuToggle').onclick = () => $('.nav').classList.toggle('open');
 $$('.nav a').forEach((link) => link.addEventListener('click', () => $('.nav').classList.remove('open')));
+
+
+/* BAHR cinematic add-to-cart arrival */
+(function installCartFlightStyles() {
+  if (document.getElementById('bahrCartFlightStyles')) return;
+  const style = document.createElement('style');
+  style.id = 'bahrCartFlightStyles';
+  style.textContent = `
+    #cartOpen { transform-origin:center; will-change:transform,filter; }
+    #cartOpen.cart-arrival { animation:bahrCartArrival .62s cubic-bezier(.2,.85,.25,1); }
+    @keyframes bahrCartArrival {
+      0% { transform:scale(1); filter:drop-shadow(0 0 0 rgba(218,181,116,0)); }
+      38% { transform:scale(1.24) rotate(-7deg); filter:drop-shadow(0 0 13px rgba(218,181,116,.95)); }
+      68% { transform:scale(.92) rotate(4deg); }
+      100% { transform:scale(1) rotate(0); filter:drop-shadow(0 0 0 rgba(218,181,116,0)); }
+    }
+    .bahr-cart-flight::after { content:''; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(135deg,rgba(255,255,255,.28),transparent 48%,rgba(218,181,116,.2)); }
+    @media (prefers-reduced-motion: reduce) { #cartOpen.cart-arrival { animation:none; } }
+  `;
+  document.head.appendChild(style);
+})();
 
 installBahrFlowMotion();
 load();
